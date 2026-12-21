@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-21 05:13:34",
+  "updated_at": "2026-12-21 05:25:33",
   "portfolio": {
-    "total_value_thb": 9663.8746701,
+    "total_value_thb": 9648.7468155,
     "cash_thb": 27.22568125,
-    "crypto_value_thb": 9636.64898885,
+    "crypto_value_thb": 9621.52113425,
     "holdings": [
       {
         "asset": "ETH",
         "pair": "ETHTHB",
         "amount": 0.05595975,
-        "price_thb": 51419.0,
-        "value_thb": 2877.39438525
+        "price_thb": 51322.0,
+        "value_thb": 2871.9662895
       },
       {
         "asset": "SOL",
         "pair": "SOLTHB",
         "amount": 0.00635,
-        "price_thb": 2020.72,
-        "value_thb": 12.831572
+        "price_thb": 2012.77,
+        "value_thb": 12.7810895
       },
       {
         "asset": "XRP",
@@ -30,15 +30,15 @@
         "asset": "BTC",
         "pair": "BTCTHB",
         "amount": 0.00061845,
-        "price_thb": 1557143.0,
-        "value_thb": 963.0150883499999
+        "price_thb": 1553480.0,
+        "value_thb": 960.749706
       },
       {
         "asset": "BNB",
         "pair": "BNBTHB",
         "amount": 0.189525,
-        "price_thb": 15183.1,
-        "value_thb": 2877.5770275
+        "price_thb": 15144.14,
+        "value_thb": 2870.1931335
       }
     ],
     "profit_reserve_thb": 0.0,
@@ -50,28 +50,28 @@
       "name": "Bitcoin",
       "code": "BTC",
       "icon": "\ud83e\ude99",
-      "price_thb": 1557143.0
+      "price_thb": 1553480.0
     },
     {
       "symbol": "ETHTHB",
       "name": "Ethereum",
       "code": "ETH",
       "icon": "\ud83d\udc8e",
-      "price_thb": 51419.0
+      "price_thb": 51322.0
     },
     {
       "symbol": "SOLTHB",
       "name": "Solana",
       "code": "SOL",
       "icon": "\u2600\ufe0f",
-      "price_thb": 2020.72
+      "price_thb": 2012.77
     },
     {
       "symbol": "BNBTHB",
       "name": "BNB",
       "code": "BNB",
       "icon": "\ud83d\udd36",
-      "price_thb": 15183.1
+      "price_thb": 15144.14
     },
     {
       "symbol": "XRPTHB",
@@ -92,7 +92,7 @@
       "name": "USD Coin",
       "code": "USDC",
       "icon": "\ud83d\udcb3",
-      "price_thb": 34.1
+      "price_thb": 34.11
     },
     {
       "symbol": "ASTERTHB",
