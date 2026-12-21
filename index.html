@@ -650,6 +650,26 @@
         ]
       };
 
+    // ไอคอนประจำเหรียญ (เหรียญใหม่ที่ไม่อยู่ในลิสต์จะใช้ 🪙 อัตโนมัติ)
+    const ICONS = {
+      BTC: "🪙", ETH: "💎", SOL: "☀️", BNB: "🔶", XRP: "⚡",
+      USDT: "💵", USDC: "💳", ASTER: "✨", ATH: "🚀", VELO: "🌐",
+      PLUME: "🪶", ZENT: "🎮"
+    };
+
+    // แสดง error ให้เห็นบนหน้าจอ (ไว้แจ้งปัญหา ไม่ให้หน้าจอว่างเงียบ ๆ)
+    function showErr(msg) {
+      let b = document.getElementById('errBanner');
+      if (!b) {
+        b = document.createElement('div');
+        b.id = 'errBanner';
+        b.style.cssText = 'background:#F6465D;color:#fff;padding:8px 12px;border-radius:8px;margin:8px;font-size:12px;word-break:break-word';
+        document.body.insertBefore(b, document.body.firstChild);
+      }
+      b.innerText = '⚠️ ' + msg;
+    }
+    window.addEventListener('error', e => showErr(e.message || 'script error'));
+
     // ดึงรายการเหรียญ/ยอดเงิน "จริงจากบัญชี Binance TH" (ไฟล์ crypto_data.json สร้างจาก API จริงทุก 5 นาที)
     const DATA_SOURCES = [
       "./crypto_data.json",
@@ -776,7 +796,7 @@
         `;
       }).join('');
 
-      renderGainers();
+      try { renderGainers(); } catch (e) { console.error("gainers:", e); }
       document.getElementById('updateTimeLabel').innerText = `อัปเดตราคาล่าสุดเมื่อ ${appData.updated_at} (ดึงข้อมูลตรงจาก Binance TH)`;
       lucide.createIcons();
     }
@@ -844,6 +864,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      try { renderDashboard(); } catch (e) { showErr(e.message); }
       loadLivePortfolio();   // ดึงรายการเหรียญ/ยอดเงินจริงจากบัญชี
       fetchLivePrices();     // ดึงราคาเรียลไทม์
       // ราคาเรียลไทม์ทุก 5 วินาที
