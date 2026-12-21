@@ -547,9 +547,15 @@
     };
 
     // ดึงรายการเหรียญ/ยอดเงิน "จริงจากบัญชี Binance TH" (ไฟล์ crypto_data.json สร้างจาก API จริงทุก 5 นาที)
+    const DATA_SOURCES = [
+      "./crypto_data.json",
+      "https://thundernui23-boop.github.io/crypto-tracker/crypto_data.json"
+    ];
+
     async function loadLivePortfolio() {
+      for (const src of DATA_SOURCES) {
       try {
-        const res = await fetch(`./crypto_data.json?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`${src}?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const live = await res.json();
         if (live && live.portfolio && Array.isArray(live.portfolio.holdings)) {
@@ -562,11 +568,13 @@
           if (live.updated_at) appData.portfolio.updated_at = live.updated_at;
           renderDashboard();
           document.getElementById('syncText').innerText = "ตรงกับบัญชีจริง";
+          return;
         }
       } catch (err) {
-        console.warn("โหลดพอร์ตจริงไม่สำเร็จ ใช้ข้อมูลสำรอง:", err);
-        document.getElementById('syncText').innerText = "ข้อมูลสำรอง";
+        console.warn("โหลดจาก", src, "ไม่สำเร็จ:", err);
       }
+      }
+      document.getElementById('syncText').innerText = "ข้อมูลสำรอง";
     }
 
     async function fetchLivePrices() {
@@ -611,7 +619,7 @@
     function renderDashboard() {
       // 1. Hero Total
       document.getElementById('totalPortfolioValue').innerHTML = `฿${appData.portfolio.total_value_thb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span>THB</span>`;
-      document.getElementById('cashThbValue').innerText = `฿${appData.portfolio.cash_thb.toLocaleString('th-TH', { minimumFractionDigits: 2 })}`;
+      document.getElementById('cashThbValue').innerText = `฿${appData.portfolio.cash_thb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       document.getElementById('cryptoTotalValue').innerText = `฿${appData.portfolio.crypto_value_thb.toLocaleString('th-TH', { minimumFractionDigits: 2 })}`;
       const rv = document.getElementById('profitReserveValue');
       if (rv) rv.innerText = `฿${(appData.portfolio.profit_reserve_thb || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}`;
