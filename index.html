@@ -375,6 +375,21 @@
       </div>
     </section>
 
+    <!-- Top 10 Gainers (24h) -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">
+          <i data-lucide="flame" style="width: 18px; height: 18px; color: #F6465D;"></i>
+          เหรียญที่มูลค่าเพิ่มขึ้นสูงสุด 10 อันดับแรก (24 ชม.)
+        </h2>
+        <span class="section-badge" id="gainerCountBadge">0 รายการ</span>
+      </div>
+
+      <div class="holding-list" id="gainerContainer">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
     <!-- Top 10 Crypto Market Prices -->
     <section>
       <div class="section-head">
@@ -398,48 +413,69 @@
   <script>
     // Mock Fallback Data (อัปเดตเป็นของจริงเมื่อดึง JSON)
     // ข้อมูลสำรอง (จะถูกแทนที่ด้วยข้อมูลจริงจากบัญชีทันทีที่โหลด)
+    // APP_PLACEHOLDER_DATA
     let appData = {
-        "updated_at": "2026-12-21 04:31:34",
+        "updated_at": "2026-12-21 06:14:10",
         "portfolio": {
-          "total_value_thb": 9661.5401702,
+          "total_value_thb": 9661.29192895,
           "cash_thb": 27.22568125,
-          "crypto_value_thb": 9634.31448895,
-          "profit_reserve_thb": 0,
+          "crypto_value_thb": 9634.0662477,
+          "profit_reserve_thb": 0.0,
           "holdings": [
             {
               "asset": "ETH",
               "pair": "ETHTHB",
               "amount": 0.05595975,
-              "price_thb": 51437.0,
-              "value_thb": 2878.4016607500002
+              "price_thb": 51513.0,
+              "value_thb": 2882.65460175,
+              "change_24h_pct": -2.771,
+              "high_24h": 54000.0,
+              "low_24h": 50000.0,
+              "volume_thb": 18441189.7616
             },
             {
               "asset": "SOL",
               "pair": "SOLTHB",
               "amount": 0.00635,
-              "price_thb": 2012.0,
-              "value_thb": 12.7762
+              "price_thb": 2020.08,
+              "value_thb": 12.827507999999998,
+              "change_24h_pct": -0.664,
+              "high_24h": 2100.0,
+              "low_24h": 2000.0,
+              "volume_thb": 1188250.0233
             },
             {
               "asset": "XRP",
               "pair": "XRPTHB",
               "amount": 110.951925,
-              "price_thb": 26.22,
-              "value_thb": 2909.1594735
+              "price_thb": 26.17,
+              "value_thb": 2903.6118772500004,
+              "change_24h_pct": -2.095,
+              "high_24h": 27.35,
+              "low_24h": 26.1,
+              "volume_thb": 1276320.3301
             },
             {
               "asset": "BTC",
               "pair": "BTCTHB",
               "amount": 0.00061845,
-              "price_thb": 1554191.0,
-              "value_thb": 961.18942395
+              "price_thb": 1558886.0,
+              "value_thb": 964.0930467,
+              "change_24h_pct": -2.03,
+              "high_24h": 1627000.0,
+              "low_24h": 1550715.0,
+              "volume_thb": 32898710.83411
             },
             {
               "asset": "BNB",
               "pair": "BNBTHB",
               "amount": 0.189525,
-              "price_thb": 15157.83,
-              "value_thb": 2872.78773075
+              "price_thb": 15147.76,
+              "value_thb": 2870.879214,
+              "change_24h_pct": -1.417,
+              "high_24h": 15590.3,
+              "low_24h": 15140.0,
+              "volume_thb": 1393372.0678
             }
           ]
         },
@@ -449,35 +485,35 @@
             "name": "Bitcoin",
             "code": "BTC",
             "icon": "🪙",
-            "price_thb": 1554191.0
+            "price_thb": 1558886.0
           },
           {
             "symbol": "ETHTHB",
             "name": "Ethereum",
             "code": "ETH",
             "icon": "💎",
-            "price_thb": 51437.0
+            "price_thb": 51513.0
           },
           {
             "symbol": "SOLTHB",
             "name": "Solana",
             "code": "SOL",
             "icon": "☀️",
-            "price_thb": 2012.0
+            "price_thb": 2020.08
           },
           {
             "symbol": "BNBTHB",
             "name": "BNB",
             "code": "BNB",
             "icon": "🔶",
-            "price_thb": 15157.83
+            "price_thb": 15147.76
           },
           {
             "symbol": "XRPTHB",
             "name": "Ripple",
             "code": "XRP",
             "icon": "⚡",
-            "price_thb": 26.22
+            "price_thb": 26.17
           },
           {
             "symbol": "USDTTHB",
@@ -491,14 +527,14 @@
             "name": "USD Coin",
             "code": "USDC",
             "icon": "💳",
-            "price_thb": 34.12
+            "price_thb": 34.11
           },
           {
             "symbol": "ASTERTHB",
             "name": "Aster",
             "code": "ASTER",
             "icon": "✨",
-            "price_thb": 14.15
+            "price_thb": 13.31
           },
           {
             "symbol": "ATHTHB",
@@ -512,7 +548,7 @@
             "name": "Velo",
             "code": "VELO",
             "icon": "🌐",
-            "price_thb": 0.0594
+            "price_thb": 0.0597
           },
           {
             "symbol": "PLUMETHB",
@@ -528,23 +564,91 @@
             "icon": "🎮",
             "price_thb": 0.0355
           }
+        ],
+        "top_gainers": [
+          {
+            "symbol": "USDCTHB",
+            "code": "USDC",
+            "price_thb": 34.11,
+            "change_24h_pct": -0.088,
+            "high_24h": 34.24,
+            "low_24h": 34.08,
+            "volume_thb": 40124426.54
+          },
+          {
+            "symbol": "USDTTHB",
+            "code": "USDT",
+            "price_thb": 34.09,
+            "change_24h_pct": -0.088,
+            "high_24h": 34.22,
+            "low_24h": 34.06,
+            "volume_thb": 411947657.57
+          },
+          {
+            "symbol": "SOLTHB",
+            "code": "SOL",
+            "price_thb": 2020.08,
+            "change_24h_pct": -0.664,
+            "high_24h": 2100.0,
+            "low_24h": 2000.0,
+            "volume_thb": 1188250.0233
+          },
+          {
+            "symbol": "BNBTHB",
+            "code": "BNB",
+            "price_thb": 15147.76,
+            "change_24h_pct": -1.417,
+            "high_24h": 15590.3,
+            "low_24h": 15140.0,
+            "volume_thb": 1393372.0678
+          },
+          {
+            "symbol": "BTCTHB",
+            "code": "BTC",
+            "price_thb": 1558886.0,
+            "change_24h_pct": -2.03,
+            "high_24h": 1627000.0,
+            "low_24h": 1550715.0,
+            "volume_thb": 32898710.83411
+          },
+          {
+            "symbol": "XRPTHB",
+            "code": "XRP",
+            "price_thb": 26.17,
+            "change_24h_pct": -2.095,
+            "high_24h": 27.35,
+            "low_24h": 26.1,
+            "volume_thb": 1276320.3301
+          },
+          {
+            "symbol": "ETHTHB",
+            "code": "ETH",
+            "price_thb": 51513.0,
+            "change_24h_pct": -2.771,
+            "high_24h": 54000.0,
+            "low_24h": 50000.0,
+            "volume_thb": 18441189.7616
+          },
+          {
+            "symbol": "ATHTHB",
+            "code": "ATH",
+            "price_thb": 0.089,
+            "change_24h_pct": -3.261,
+            "high_24h": 0.092,
+            "low_24h": 0.087,
+            "volume_thb": 18103.586746
+          },
+          {
+            "symbol": "VELOTHB",
+            "code": "VELO",
+            "price_thb": 0.0597,
+            "change_24h_pct": -3.554,
+            "high_24h": 0.0621,
+            "low_24h": 0.0584,
+            "volume_thb": 1094758.913
+          }
         ]
       };
-
-    const ICONS = {
-      BTC: "🪙",
-      ETH: "💎",
-      SOL: "☀️",
-      BNB: "🔶",
-      XRP: "⚡",
-      USDT: "💵",
-      USDC: "💳",
-      ASTER: "✨",
-      ATH: "🚀",
-      VELO: "🌐",
-      PLUME: "🪶",
-      ZENT: "🎮"
-    };
 
     // ดึงรายการเหรียญ/ยอดเงิน "จริงจากบัญชี Binance TH" (ไฟล์ crypto_data.json สร้างจาก API จริงทุก 5 นาที)
     const DATA_SOURCES = [
@@ -628,8 +732,16 @@
       const hContainer = document.getElementById('holdingContainer');
       document.getElementById('holdingCountBadge').innerText = `${appData.portfolio.holdings.length} เหรียญ`;
 
+      if (!appData.portfolio.holdings.length) {
+        hContainer.innerHTML = '<div class="footer-note">ยังไม่มีสินทรัพย์ในพอร์ต</div>';
+      } else {
       hContainer.innerHTML = appData.portfolio.holdings.map(h => {
         const icon = ICONS[h.asset] || "🪙";
+        const chg = (typeof h.change_24h_pct === "number") ? h.change_24h_pct : null;
+        const chgHtml = chg === null ? "" :
+          `<span style="color:${chg >= 0 ? '#0ECB81' : '#F6465D'}; margin-left:6px;">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
+        const share = appData.portfolio.total_value_thb > 0
+          ? (h.value_thb / appData.portfolio.total_value_thb * 100) : 0;
         return `
           <div class="holding-card">
             <div class="asset-left">
@@ -637,15 +749,17 @@
               <div>
                 <div class="asset-title">${h.asset}</div>
                 <div class="asset-amount">${h.amount.toLocaleString('th-TH', { maximumFractionDigits: 6 })} ${h.asset}</div>
+                <div class="asset-amount">สัดส่วนพอร์ต ${share.toFixed(1)}%${chgHtml}</div>
               </div>
             </div>
             <div class="asset-right">
               <div class="asset-value">฿${h.value_thb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-              <div class="asset-unit-price">@ ฿${h.price_thb.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</div>
+              <div class="asset-unit-price">@ ฿${h.price_thb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
             </div>
           </div>
         `;
       }).join('');
+      }
 
       // 3. Top Markets
       const mContainer = document.getElementById('marketContainer');
@@ -662,8 +776,71 @@
         `;
       }).join('');
 
+      renderGainers();
       document.getElementById('updateTimeLabel').innerText = `อัปเดตราคาล่าสุดเมื่อ ${appData.updated_at} (ดึงข้อมูลตรงจาก Binance TH)`;
       lucide.createIcons();
+    }
+
+    function renderGainers() {
+      const gc = document.getElementById('gainerContainer');
+      if (!gc) return;
+      const g = appData.top_gainers || [];
+      const badge = document.getElementById('gainerCountBadge');
+      if (badge) badge.innerText = `${g.length} รายการ`;
+      if (!g.length) { gc.innerHTML = '<div class="footer-note">กำลังโหลดข้อมูล...</div>'; return; }
+      gc.innerHTML = g.map((x, i) => {
+        const icon = ICONS[x.code] || "🪙";
+        const up = x.change_24h_pct >= 0;
+        const color = up ? "#0ECB81" : "#F6465D";
+        const pF = x.price_thb < 1 ? x.price_thb.toFixed(4)
+          : x.price_thb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return `
+          <div class="holding-card">
+            <div class="asset-left">
+              <div class="asset-icon-box">${i + 1}</div>
+              <div>
+                <div class="asset-title">${icon} ${x.code}</div>
+                <div class="asset-amount">ราคา ฿${pF}</div>
+                <div class="asset-amount">ช่วง 24 ชม. ฿${(x.low_24h || 0).toLocaleString('th-TH', { maximumFractionDigits: 2 })} - ฿${(x.high_24h || 0).toLocaleString('th-TH', { maximumFractionDigits: 2 })}</div>
+              </div>
+            </div>
+            <div class="asset-right">
+              <div class="asset-value" style="color:${color}">${up ? '+' : ''}${x.change_24h_pct.toFixed(2)}%</div>
+              <div class="asset-unit-price">24 ชม.</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // อัปเดต % เปลี่ยนแปลง/ราคาสูงสุด-ต่ำสุด 24 ชม. แบบเรียลไทม์ (เหรียญที่ถือ + 10 อันดับ)
+    async function refresh24h() {
+      const pairs = new Set();
+      (appData.portfolio.holdings || []).forEach(h => pairs.add(h.pair));
+      (appData.top_gainers || []).forEach(g => pairs.add(g.symbol));
+      if (!pairs.size) return;
+      await Promise.all([...pairs].map(async sym => {
+        try {
+          const r = await fetch(`https://api.binance.th/api/v1/ticker/24hr?symbol=${sym}`);
+          const j = await r.json();
+          if (!j || j.priceChangePercent === undefined) return;
+          const pct = parseFloat(j.priceChangePercent);
+          const last = parseFloat(j.lastPrice);
+          const hi = parseFloat(j.highPrice), lo = parseFloat(j.lowPrice);
+          (appData.portfolio.holdings || []).forEach(h => {
+            if (h.pair === sym) { h.change_24h_pct = pct; h.price_thb = last; h.high_24h = hi; h.low_24h = lo; h.value_thb = h.amount * last; }
+          });
+          (appData.top_gainers || []).forEach(g => {
+            if (g.symbol === sym) { g.change_24h_pct = pct; g.price_thb = last; g.high_24h = hi; g.low_24h = lo; }
+          });
+        } catch (e) { /* ข้าม */ }
+      }));
+      const cryptoTotal = (appData.portfolio.holdings || []).reduce((s, h) => s + h.value_thb, 0);
+      appData.portfolio.crypto_value_thb = cryptoTotal;
+      appData.portfolio.total_value_thb = appData.portfolio.cash_thb + cryptoTotal;
+      appData.top_gainers = (appData.top_gainers || []).slice().sort((a, b) => b.change_24h_pct - a.change_24h_pct);
+      renderDashboard();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -673,6 +850,9 @@
       setInterval(fetchLivePrices, 5000);
       // รายการเหรียญ/ยอดเงินจากบัญชีจริง ทุก 5 นาที (เหรียญใหม่ที่ซื้อจะโผล่เองอัตโนมัติ)
       setInterval(loadLivePortfolio, 300000);
+      // % เปลี่ยนแปลง 24 ชม. เรียลไทม์ ทุก 30 วินาที
+      setTimeout(refresh24h, 1200);
+      setInterval(refresh24h, 30000);
     });
   </script>
 </body>
