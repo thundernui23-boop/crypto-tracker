@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-21 05:49:33",
+  "updated_at": "2026-12-21 06:01:35",
   "portfolio": {
-    "total_value_thb": 9655.23222775,
+    "total_value_thb": 9667.017479200002,
     "cash_thb": 27.22568125,
-    "crypto_value_thb": 9628.0065465,
+    "crypto_value_thb": 9639.791797950002,
     "holdings": [
       {
         "asset": "ETH",
         "pair": "ETHTHB",
         "amount": 0.05595975,
-        "price_thb": 51433.0,
-        "value_thb": 2878.17782175
+        "price_thb": 51612.0,
+        "value_thb": 2888.194617
       },
       {
         "asset": "SOL",
         "pair": "SOLTHB",
         "amount": 0.00635,
-        "price_thb": 2010.0,
-        "value_thb": 12.763499999999999
+        "price_thb": 2020.08,
+        "value_thb": 12.827507999999998
       },
       {
         "asset": "XRP",
@@ -30,8 +30,8 @@
         "asset": "BTC",
         "pair": "BTCTHB",
         "amount": 0.00061845,
-        "price_thb": 1556430.0,
-        "value_thb": 962.5741335
+        "price_thb": 1559186.0,
+        "value_thb": 964.2785817
       },
       {
         "asset": "BNB",
@@ -50,21 +50,21 @@
       "name": "Bitcoin",
       "code": "BTC",
       "icon": "\ud83e\ude99",
-      "price_thb": 1556430.0
+      "price_thb": 1559186.0
     },
     {
       "symbol": "ETHTHB",
       "name": "Ethereum",
       "code": "ETH",
       "icon": "\ud83d\udc8e",
-      "price_thb": 51433.0
+      "price_thb": 51612.0
     },
     {
       "symbol": "SOLTHB",
       "name": "Solana",
       "code": "SOL",
       "icon": "\u2600\ufe0f",
-      "price_thb": 2010.0
+      "price_thb": 2020.08
     },
     {
       "symbol": "BNBTHB",
@@ -113,7 +113,7 @@
       "name": "Velo",
       "code": "VELO",
       "icon": "\ud83c\udf10",
-      "price_thb": 0.0594
+      "price_thb": 0.0597
     },
     {
       "symbol": "PLUMETHB",
