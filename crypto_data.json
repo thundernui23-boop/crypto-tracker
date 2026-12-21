@@ -1,44 +1,44 @@
 {
-  "updated_at": "2026-12-21 05:01:34",
+  "updated_at": "2026-12-21 05:13:34",
   "portfolio": {
-    "total_value_thb": 9667.8306209,
+    "total_value_thb": 9663.8746701,
     "cash_thb": 27.22568125,
-    "crypto_value_thb": 9640.60493965,
+    "crypto_value_thb": 9636.64898885,
     "holdings": [
       {
         "asset": "ETH",
         "pair": "ETHTHB",
         "amount": 0.05595975,
-        "price_thb": 51471.0,
-        "value_thb": 2880.3042922500003
+        "price_thb": 51419.0,
+        "value_thb": 2877.39438525
       },
       {
         "asset": "SOL",
         "pair": "SOLTHB",
         "amount": 0.00635,
-        "price_thb": 2022.32,
-        "value_thb": 12.841731999999999
+        "price_thb": 2020.72,
+        "value_thb": 12.831572
       },
       {
         "asset": "XRP",
         "pair": "XRPTHB",
         "amount": 110.951925,
-        "price_thb": 26.16,
-        "value_thb": 2902.502358
+        "price_thb": 26.19,
+        "value_thb": 2905.8309157500003
       },
       {
         "asset": "BTC",
         "pair": "BTCTHB",
         "amount": 0.00061845,
-        "price_thb": 1558497.0,
-        "value_thb": 963.85246965
+        "price_thb": 1557143.0,
+        "value_thb": 963.0150883499999
       },
       {
         "asset": "BNB",
         "pair": "BNBTHB",
         "amount": 0.189525,
-        "price_thb": 15201.71,
-        "value_thb": 2881.10408775
+        "price_thb": 15183.1,
+        "value_thb": 2877.5770275
       }
     ],
     "profit_reserve_thb": 0.0,
@@ -50,35 +50,35 @@
       "name": "Bitcoin",
       "code": "BTC",
       "icon": "\ud83e\ude99",
-      "price_thb": 1558497.0
+      "price_thb": 1557143.0
     },
     {
       "symbol": "ETHTHB",
       "name": "Ethereum",
       "code": "ETH",
       "icon": "\ud83d\udc8e",
-      "price_thb": 51471.0
+      "price_thb": 51419.0
     },
     {
       "symbol": "SOLTHB",
       "name": "Solana",
       "code": "SOL",
       "icon": "\u2600\ufe0f",
-      "price_thb": 2022.32
+      "price_thb": 2020.72
     },
     {
       "symbol": "BNBTHB",
       "name": "BNB",
       "code": "BNB",
       "icon": "\ud83d\udd36",
-      "price_thb": 15201.71
+      "price_thb": 15183.1
     },
     {
       "symbol": "XRPTHB",
       "name": "Ripple",
       "code": "XRP",
       "icon": "\u26a1",
-      "price_thb": 26.16
+      "price_thb": 26.19
     },
     {
       "symbol": "USDTTHB",
