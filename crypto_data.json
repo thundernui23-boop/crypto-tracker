@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-21 04:31:34",
+  "updated_at": "2026-12-21 04:35:43",
   "portfolio": {
-    "total_value_thb": 9661.5401702,
+    "total_value_thb": 9659.56665635,
     "cash_thb": 27.22568125,
-    "crypto_value_thb": 9634.31448895,
+    "crypto_value_thb": 9632.3409751,
     "holdings": [
       {
         "asset": "ETH",
@@ -23,15 +23,15 @@
         "asset": "XRP",
         "pair": "XRPTHB",
         "amount": 110.951925,
-        "price_thb": 26.22,
-        "value_thb": 2909.1594735
+        "price_thb": 26.2,
+        "value_thb": 2906.940435
       },
       {
         "asset": "BTC",
         "pair": "BTCTHB",
         "amount": 0.00061845,
-        "price_thb": 1554191.0,
-        "value_thb": 961.18942395
+        "price_thb": 1554588.0,
+        "value_thb": 961.4349486
       },
       {
         "asset": "BNB",
@@ -40,7 +40,9 @@
         "price_thb": 15157.83,
         "value_thb": 2872.78773075
       }
-    ]
+    ],
+    "profit_reserve_thb": 0.0,
+    "investable_thb": 27.23
   },
   "top_markets": [
     {
@@ -48,7 +50,7 @@
       "name": "Bitcoin",
       "code": "BTC",
       "icon": "\ud83e\ude99",
-      "price_thb": 1554191.0
+      "price_thb": 1554588.0
     },
     {
       "symbol": "ETHTHB",
@@ -76,7 +78,7 @@
       "name": "Ripple",
       "code": "XRP",
       "icon": "\u26a1",
-      "price_thb": 26.22
+      "price_thb": 26.2
     },
     {
       "symbol": "USDTTHB",
@@ -111,7 +113,7 @@
       "name": "Velo",
       "code": "VELO",
       "icon": "\ud83c\udf10",
-      "price_thb": 0.0594
+      "price_thb": 0.0592
     },
     {
       "symbol": "PLUMETHB",
