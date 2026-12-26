@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-26 20:31:42",
+  "updated_at": "2026-12-26 20:43:41",
   "portfolio": {
-    "total_value_thb": 12849.51986125,
+    "total_value_thb": 12849.88350985,
     "cash_thb": 2974.38757175,
-    "crypto_value_thb": 9875.132289500001,
+    "crypto_value_thb": 9875.4959381,
     "holdings": [
       {
         "asset": "SOL",
@@ -75,12 +75,12 @@
         "asset": "BTC",
         "pair": "BTCTHB",
         "amount": 0.00061845,
-        "price_thb": 1683010.0,
-        "value_thb": 1040.8575345,
-        "change_24h_pct": 0.573,
+        "price_thb": 1683598.0,
+        "value_thb": 1041.2211831,
+        "change_24h_pct": 0.465,
         "high_24h": 1705000.0,
         "low_24h": 1655672.0,
-        "volume_thb": 53360625.34938
+        "volume_thb": 53372931.5629
       }
     ],
     "profit_reserve_thb": 371.92,
@@ -92,7 +92,7 @@
       "name": "Bitcoin",
       "code": "BTC",
       "icon": "\ud83e\ude99",
-      "price_thb": 1683010.0
+      "price_thb": 1683598.0
     },
     {
       "symbol": "ETHTHB",
@@ -174,15 +174,6 @@
   ],
   "top_gainers": [
     {
-      "symbol": "BTCTHB",
-      "code": "BTC",
-      "price_thb": 1683010.0,
-      "change_24h_pct": 0.573,
-      "high_24h": 1705000.0,
-      "low_24h": 1655672.0,
-      "volume_thb": 53360625.34938
-    },
-    {
       "symbol": "ETHTHB",
       "code": "ETH",
       "price_thb": 53713.0,
@@ -192,13 +183,22 @@
       "volume_thb": 10259694.7095
     },
     {
+      "symbol": "BTCTHB",
+      "code": "BTC",
+      "price_thb": 1683598.0,
+      "change_24h_pct": 0.465,
+      "high_24h": 1705000.0,
+      "low_24h": 1655672.0,
+      "volume_thb": 53372931.5629
+    },
+    {
       "symbol": "USDCTHB",
       "code": "USDC",
       "price_thb": 34.06,
       "change_24h_pct": 0.383,
       "high_24h": 34.11,
       "low_24h": 33.93,
-      "volume_thb": 20946945.33
+      "volume_thb": 20629618.71
     },
     {
       "symbol": "USDTTHB",
@@ -207,7 +207,7 @@
       "change_24h_pct": 0.324,
       "high_24h": 34.09,
       "low_24h": 33.91,
-      "volume_thb": 328360257.41
+      "volume_thb": 328276972.57
     },
     {
       "symbol": "ASTERTHB",
