@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-28 21:50:37",
+  "updated_at": "2026-12-28 22:02:37",
   "portfolio": {
-    "total_value_thb": 12542.3869125,
+    "total_value_thb": 12541.7901588,
     "cash_thb": 2513.8712325,
-    "crypto_value_thb": 10028.51568,
+    "crypto_value_thb": 10027.9189263,
     "holdings": [
       {
         "asset": "ASTER",
@@ -25,7 +25,7 @@
         "change_24h_pct": -0.39,
         "high_24h": 2044.63,
         "low_24h": 1980.0,
-        "volume_thb": 1830979.5103
+        "volume_thb": 1837012.6218
       },
       {
         "asset": "BNB",
@@ -36,29 +36,29 @@
         "change_24h_pct": -0.936,
         "high_24h": 15864.45,
         "low_24h": 15405.17,
-        "volume_thb": 1153986.3153
+        "volume_thb": 1170802.3818
       },
       {
         "asset": "ETH",
         "pair": "ETHTHB",
         "amount": 7.8e-05,
-        "price_thb": 53039.0,
-        "value_thb": 4.137042,
-        "change_24h_pct": -1.641,
+        "price_thb": 52889.0,
+        "value_thb": 4.125342,
+        "change_24h_pct": -2.057,
         "high_24h": 54255.0,
         "low_24h": 51905.0,
-        "volume_thb": 14819355.2588
+        "volume_thb": 14832851.8179
       },
       {
         "asset": "BTC",
         "pair": "BTCTHB",
         "amount": 0.00061845,
-        "price_thb": 1657130.0,
-        "value_thb": 1024.8520485,
-        "change_24h_pct": -1.783,
+        "price_thb": 1656184.0,
+        "value_thb": 1024.2669948,
+        "change_24h_pct": -1.892,
         "high_24h": 1697437.0,
         "low_24h": 1626149.0,
-        "volume_thb": 77277638.40043
+        "volume_thb": 77238550.88156
       },
       {
         "asset": "VELO",
@@ -80,7 +80,7 @@
         "change_24h_pct": -4.4,
         "high_24h": 27.27,
         "low_24h": 25.73,
-        "volume_thb": 2985807.6421
+        "volume_thb": 2687807.9482
       }
     ],
     "profit_reserve_thb": 371.92,
@@ -92,14 +92,14 @@
       "name": "Bitcoin",
       "code": "BTC",
       "icon": "\ud83e\ude99",
-      "price_thb": 1657130.0
+      "price_thb": 1656184.0
     },
     {
       "symbol": "ETHTHB",
       "name": "Ethereum",
       "code": "ETH",
       "icon": "\ud83d\udc8e",
-      "price_thb": 53039.0
+      "price_thb": 52889.0
     },
     {
       "symbol": "SOLTHB",
@@ -180,7 +180,7 @@
       "change_24h_pct": 0.147,
       "high_24h": 34.11,
       "low_24h": 34.01,
-      "volume_thb": 32048156.5
+      "volume_thb": 32137297.11
     },
     {
       "symbol": "USDTTHB",
@@ -189,7 +189,7 @@
       "change_24h_pct": 0.118,
       "high_24h": 34.09,
       "low_24h": 33.99,
-      "volume_thb": 398296687.37
+      "volume_thb": 398713524.28
     },
     {
       "symbol": "ASTERTHB",
@@ -207,7 +207,7 @@
       "change_24h_pct": -0.39,
       "high_24h": 2044.63,
       "low_24h": 1980.0,
-      "volume_thb": 1830979.5103
+      "volume_thb": 1837012.6218
     },
     {
       "symbol": "BNBTHB",
@@ -216,25 +216,25 @@
       "change_24h_pct": -0.936,
       "high_24h": 15864.45,
       "low_24h": 15405.17,
-      "volume_thb": 1153986.3153
-    },
-    {
-      "symbol": "ETHTHB",
-      "code": "ETH",
-      "price_thb": 53039.0,
-      "change_24h_pct": -1.641,
-      "high_24h": 54255.0,
-      "low_24h": 51905.0,
-      "volume_thb": 14819355.2588
+      "volume_thb": 1170802.3818
     },
     {
       "symbol": "BTCTHB",
       "code": "BTC",
-      "price_thb": 1657130.0,
-      "change_24h_pct": -1.783,
+      "price_thb": 1656184.0,
+      "change_24h_pct": -1.892,
       "high_24h": 1697437.0,
       "low_24h": 1626149.0,
-      "volume_thb": 77277638.40043
+      "volume_thb": 77238550.88156
+    },
+    {
+      "symbol": "ETHTHB",
+      "code": "ETH",
+      "price_thb": 52889.0,
+      "change_24h_pct": -2.057,
+      "high_24h": 54255.0,
+      "low_24h": 51905.0,
+      "volume_thb": 14832851.8179
     },
     {
       "symbol": "VELOTHB",
@@ -261,7 +261,7 @@
       "change_24h_pct": -4.4,
       "high_24h": 27.27,
       "low_24h": 25.73,
-      "volume_thb": 2985807.6421
+      "volume_thb": 2687807.9482
     }
   ]
 }
