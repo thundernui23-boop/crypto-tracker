@@ -834,8 +834,64 @@
           <div class="asset-amount">สัญญาณ EMA10/EMA30: <b style="color:${emaUp ? '#0ECB81' : '#F6465D'}">${emaUp ? "ตัดขึ้นอยู่ ✓" : "ยังต่ำกว่า ✗"}</b></div>
           <div class="asset-amount">${canEnter ? "🟢 เงื่อนไขครบ — บอทจะเข้าซื้ออัตโนมัติ" : "⏳ เงื่อนไขเข้า: (1) ราคายืนเหนือ MA200 + (2) EMA10 ตัดขึ้น EMA30"}</div>
           <div class="asset-amount">งบต่อรอบ ฿${fmt(g.sleeve_budget_thb, 0)} · โหมด ${g.live ? "เทรดจริง" : "ทดสอบ"} · ตรวจล่าสุด ${g.last_check || "-"}</div>
-        </div>`;
+        </div>
+        <div id="goldChart" style="margin-top:10px;"></div>`;
       c.innerHTML = html;
+      try { renderGoldChart(); } catch (e) { console.error("gold chart:", e); }
+    }
+
+    // กราฟเส้น 90 วัน: ราคาทอง vs EMA10 / EMA30 / MA200 (วาด SVG เอง ไม่ใช้ไลบรารีภายนอก)
+    function renderGoldChart() {
+      const box = document.getElementById('goldChart');
+      if (!box) return;
+      const g = appData.gold || {};
+      const ch = g.chart || [];
+      if (ch.length < 10) {
+        box.innerHTML = '<div class="footer-note">กำลังโหลดกราฟเส้น...</div>';
+        return;
+      }
+      const COL = { c: '#2B6CB0', e10: '#0ECB81', e30: '#F0A800', m200: '#8B5CF6' };
+      const W = 720, H = 300, padL = 60, padR = 14, padT = 14, padB = 28;
+      const all = [];
+      ch.forEach(p => all.push(p.c, p.e10, p.e30, p.m200));
+      let min = Math.min.apply(null, all), max = Math.max.apply(null, all);
+      const pad = (max - min) * 0.08 || 1; min -= pad; max += pad;
+      const X = i => padL + i * (W - padL - padR) / (ch.length - 1);
+      const Y = v => padT + (max - v) * (H - padT - padB) / (max - min);
+      const path = key => ch.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(p[key]).toFixed(1)).join(' ');
+      let grid = '';
+      for (let k = 0; k <= 4; k++) {
+        const v = min + (max - min) * k / 4, y = Y(v);
+        grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#E6EAF0" stroke-width="1"/>';
+        grid += '<text x="' + (padL - 6) + '" y="' + (y + 3.5).toFixed(1) + '" font-size="10" fill="#707A8A" text-anchor="end">' + v.toFixed(0) + '</text>';
+      }
+      const last = ch[ch.length - 1];
+      let dots = '';
+      ['c', 'e10', 'e30', 'm200'].forEach(k => {
+        dots += '<circle cx="' + X(ch.length - 1).toFixed(1) + '" cy="' + Y(last[k]).toFixed(1) + '" r="3" fill="' + COL[k] + '"/>';
+      });
+      box.innerHTML = `
+        <div class="holding-card" style="display:block;">
+          <div class="asset-title" style="margin-bottom:2px;">📈 กราฟเส้น 90 วัน — ราคาทอง vs EMA10 / EMA30 / MA200</div>
+          <div class="asset-amount">${ch[0].d} → ${last.d} (ราคาล่าสุด $${last.c.toLocaleString('th-TH')})</div>
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+            ${grid}
+            <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#CFD6E2"/>
+            <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#CFD6E2"/>
+            <path d="${path('c')}" fill="none" stroke="${COL.c}" stroke-width="2.2"/>
+            <path d="${path('e10')}" fill="none" stroke="${COL.e10}" stroke-width="1.8"/>
+            <path d="${path('e30')}" fill="none" stroke="${COL.e30}" stroke-width="1.8"/>
+            <path d="${path('m200')}" fill="none" stroke="${COL.m200}" stroke-width="1.8"/>
+            ${dots}
+          </svg>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;">
+            <span style="color:${COL.c};">■ ราคาปิด</span>
+            <span style="color:${COL.e10};">■ EMA10 (เส้นเร็ว)</span>
+            <span style="color:${COL.e30};">■ EMA30 (เส้นช้า)</span>
+            <span style="color:${COL.m200};">■ MA200 (เทรนด์ใหญ่)</span>
+          </div>
+          <div class="asset-amount" style="margin-top:6px;">💡 จุดที่ EMA10 สีเขียวตัดขึ้นเหนือ EMA30 สีทอง = สัญญาณซื้อ · เมื่อราคาสีฟ้าแตะเส้น MA200 สีม่วง = ผ่านด่านเทรนด์ใหญ่</div>
+        </div>`;
     }
 
     function renderDashboard() {
