@@ -1,21 +1,10 @@
 {
-  "updated_at": "2026-12-29 02:56:38",
+  "updated_at": "2026-12-29 03:02:38",
   "portfolio": {
-    "total_value_thb": 15542.6539409126,
-    "cash_thb": 958.23458,
-    "crypto_value_thb": 14584.4193609126,
+    "total_value_thb": 15547.651186720163,
+    "cash_thb": 413.75458,
+    "crypto_value_thb": 15133.896606720162,
     "holdings": [
-      {
-        "asset": "USDT",
-        "pair": "USDTTHB",
-        "amount": 45.47400937,
-        "price_thb": 34.03,
-        "value_thb": 1547.4805388611,
-        "change_24h_pct": -0.059,
-        "high_24h": 34.08,
-        "low_24h": 33.99,
-        "volume_thb": 355423358.81
-      },
       {
         "asset": "ASTER",
         "pair": "ASTERTHB",
@@ -33,21 +22,21 @@
         "amount": 0.009,
         "price_thb": 2040.0,
         "value_thb": 18.36,
-        "change_24h_pct": 1.202,
+        "change_24h_pct": 1.453,
         "high_24h": 2047.31,
         "low_24h": 1980.0,
-        "volume_thb": 1847318.3071
+        "volume_thb": 1813281.8067
       },
       {
         "asset": "USDC",
         "pair": "USDCTHB",
         "amount": 88.0,
-        "price_thb": 34.07,
-        "value_thb": 2998.16,
-        "change_24h_pct": -0.029,
+        "price_thb": 34.06,
+        "value_thb": 2997.28,
+        "change_24h_pct": -0.059,
         "high_24h": 34.11,
         "low_24h": 34.01,
-        "volume_thb": 32207198.36
+        "volume_thb": 32566131.23
       },
       {
         "asset": "BNB",
@@ -58,18 +47,29 @@
         "change_24h_pct": 0.375,
         "high_24h": 15750.3,
         "low_24h": 15405.17,
-        "volume_thb": 1054832.1951
+        "volume_thb": 1056278.4308
       },
       {
         "asset": "PAXG",
         "pair": "PAXGUSDT",
         "amount": 8.74e-05,
-        "price_thb": 122278.2975,
-        "value_thb": 10.6871232015,
+        "price_thb": 122246.4474,
+        "value_thb": 10.68433950276,
         "change_24h_pct": 0.0,
         "high_24h": 0.0,
         "low_24h": 0.0,
         "volume_thb": 0.0
+      },
+      {
+        "asset": "USDT",
+        "pair": "USDTTHB",
+        "amount": 61.43400937,
+        "price_thb": 34.02,
+        "value_thb": 2089.9849987674,
+        "change_24h_pct": -0.117,
+        "high_24h": 34.08,
+        "low_24h": 33.99,
+        "volume_thb": 356143022.62
       },
       {
         "asset": "VELO",
@@ -77,32 +77,32 @@
         "amount": 0.0325,
         "price_thb": 0.0439,
         "value_thb": 0.00142675,
-        "change_24h_pct": -0.903,
+        "change_24h_pct": -0.679,
         "high_24h": 0.0447,
         "low_24h": 0.04,
-        "volume_thb": 1925725.919
+        "volume_thb": 1926129.3099
       },
       {
         "asset": "BTC",
         "pair": "BTCTHB",
         "amount": 0.00061845,
-        "price_thb": 1662928.0,
-        "value_thb": 1028.4378216,
-        "change_24h_pct": 0.563,
+        "price_thb": 1666511.0,
+        "value_thb": 1030.65372795,
+        "change_24h_pct": 0.71,
         "high_24h": 1675914.0,
         "low_24h": 1626149.0,
-        "volume_thb": 58487840.20593
+        "volume_thb": 57306747.51819
       },
       {
         "asset": "ETH",
         "pair": "ETHTHB",
         "amount": 0.05583825,
-        "price_thb": 53536.0,
-        "value_thb": 2989.3565519999997,
-        "change_24h_pct": 0.787,
+        "price_thb": 53637.0,
+        "value_thb": 2994.9962152499998,
+        "change_24h_pct": 1.063,
         "high_24h": 53947.0,
         "low_24h": 51905.0,
-        "volume_thb": 14156491.9894
+        "volume_thb": 14183916.1575
       },
       {
         "asset": "XRP",
@@ -110,36 +110,36 @@
         "amount": 0.008575,
         "price_thb": 26.12,
         "value_thb": 0.22397899999999998,
-        "change_24h_pct": -1.731,
+        "change_24h_pct": -1.694,
         "high_24h": 26.8,
         "low_24h": 25.73,
-        "volume_thb": 2340990.7143
+        "volume_thb": 2359690.4957
       }
     ],
     "profit_reserve_thb": 385.85,
-    "investable_thb": 572.39,
-    "principal_thb": 15156.81,
+    "investable_thb": 27.91,
+    "principal_thb": 15161.81,
     "realized_profit_thb": -292.04
   },
   "gold": {
     "symbol": "PAXGUSDT",
-    "price_usd": 3593.25,
-    "price_thb": 122278.3,
-    "change_24h_pct": 0.457,
+    "price_usd": 3593.37,
+    "price_thb": 122246.45,
+    "change_24h_pct": 0.509,
     "high_24h_usd": 3595.96,
     "low_24h_usd": 3565.0,
     "holding_amount": 8.74e-05,
-    "holding_value_thb": 10.69,
-    "sleeve_budget_thb": 3000.0,
+    "holding_value_thb": 10.68,
+    "sleeve_budget_thb": 2100.0,
     "position": "CASH",
     "entry_price_usd": null,
-    "ema10": 3609.91,
-    "ema30": 3659.55,
-    "ma200": 4075.45,
+    "ema10": 3610.73,
+    "ema30": 3659.84,
+    "ma200": 4075.47,
     "trend_up": false,
     "ema_above": false,
     "live": true,
-    "last_check": "2026-12-29 09:50",
+    "last_check": "2026-12-29 09:59",
     "recent_trades": []
   },
   "top_markets": [
@@ -148,14 +148,14 @@
       "name": "Bitcoin",
       "code": "BTC",
       "icon": "\ud83e\ude99",
-      "price_thb": 1662928.0
+      "price_thb": 1666511.0
     },
     {
       "symbol": "ETHTHB",
       "name": "Ethereum",
       "code": "ETH",
       "icon": "\ud83d\udc8e",
-      "price_thb": 53536.0
+      "price_thb": 53637.0
     },
     {
       "symbol": "SOLTHB",
@@ -183,14 +183,14 @@
       "name": "Tether USD",
       "code": "USDT",
       "icon": "\ud83d\udcb5",
-      "price_thb": 34.03
+      "price_thb": 34.02
     },
     {
       "symbol": "USDCTHB",
       "name": "USD Coin",
       "code": "USDC",
       "icon": "\ud83d\udcb3",
-      "price_thb": 34.07
+      "price_thb": 34.06
     },
     {
       "symbol": "ASTERTHB",
@@ -233,28 +233,28 @@
       "symbol": "SOLTHB",
       "code": "SOL",
       "price_thb": 2040.0,
-      "change_24h_pct": 1.202,
+      "change_24h_pct": 1.453,
       "high_24h": 2047.31,
       "low_24h": 1980.0,
-      "volume_thb": 1847318.3071
+      "volume_thb": 1813281.8067
     },
     {
       "symbol": "ETHTHB",
       "code": "ETH",
-      "price_thb": 53536.0,
-      "change_24h_pct": 0.787,
+      "price_thb": 53637.0,
+      "change_24h_pct": 1.063,
       "high_24h": 53947.0,
       "low_24h": 51905.0,
-      "volume_thb": 14156491.9894
+      "volume_thb": 14183916.1575
     },
     {
       "symbol": "BTCTHB",
       "code": "BTC",
-      "price_thb": 1662928.0,
-      "change_24h_pct": 0.563,
+      "price_thb": 1666511.0,
+      "change_24h_pct": 0.71,
       "high_24h": 1675914.0,
       "low_24h": 1626149.0,
-      "volume_thb": 58487840.20593
+      "volume_thb": 57306747.51819
     },
     {
       "symbol": "BNBTHB",
@@ -263,25 +263,16 @@
       "change_24h_pct": 0.375,
       "high_24h": 15750.3,
       "low_24h": 15405.17,
-      "volume_thb": 1054832.1951
+      "volume_thb": 1056278.4308
     },
     {
       "symbol": "USDCTHB",
       "code": "USDC",
-      "price_thb": 34.07,
-      "change_24h_pct": -0.029,
+      "price_thb": 34.06,
+      "change_24h_pct": -0.059,
       "high_24h": 34.11,
       "low_24h": 34.01,
-      "volume_thb": 32207198.36
-    },
-    {
-      "symbol": "USDTTHB",
-      "code": "USDT",
-      "price_thb": 34.03,
-      "change_24h_pct": -0.059,
-      "high_24h": 34.08,
-      "low_24h": 33.99,
-      "volume_thb": 355423358.81
+      "volume_thb": 32566131.23
     },
     {
       "symbol": "ASTERTHB",
@@ -293,22 +284,31 @@
       "volume_thb": 3048.6339
     },
     {
+      "symbol": "USDTTHB",
+      "code": "USDT",
+      "price_thb": 34.02,
+      "change_24h_pct": -0.117,
+      "high_24h": 34.08,
+      "low_24h": 33.99,
+      "volume_thb": 356143022.62
+    },
+    {
       "symbol": "VELOTHB",
       "code": "VELO",
       "price_thb": 0.0439,
-      "change_24h_pct": -0.903,
+      "change_24h_pct": -0.679,
       "high_24h": 0.0447,
       "low_24h": 0.04,
-      "volume_thb": 1925725.919
+      "volume_thb": 1926129.3099
     },
     {
       "symbol": "XRPTHB",
       "code": "XRP",
       "price_thb": 26.12,
-      "change_24h_pct": -1.731,
+      "change_24h_pct": -1.694,
       "high_24h": 26.8,
       "low_24h": 25.73,
-      "volume_thb": 2340990.7143
+      "volume_thb": 2359690.4957
     },
     {
       "symbol": "ATHTHB",
