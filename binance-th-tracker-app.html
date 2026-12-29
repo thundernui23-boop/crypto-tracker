@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Binance TH Portfolio & Market Tracker</title>
+
+  <!-- PWA: ทำให้ติดตั้งเป็นแอปบนมือถือได้ (มีไอคอน เปิดเต็มจอ ใช้ได้เหมือนแอปจริง) -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0C1834">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Binance TH">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  
+  <!-- Google Fonts: Mitr -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --primary: #F0B90B;
+      --primary-dark: #D9A404;
+      --primary-gradient: linear-gradient(135deg, #F0B90B 0%, #F8D348 100%);
+      --dark-card-gradient: linear-gradient(135deg, #1E2329 0%, #2B313A 100%);
+      --income: #0ECB81;
+      --income-bg: #E6F8F0;
+      --expense: #F6465D;
+      --expense-bg: #FEECEF;
+      --bg: #FAFBFC;
+      --card-bg: #FFFFFF;
+      --text-main: #1E2329;
+      --text-muted: #707A8A;
+      --border-color: #EAECEF;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Mitr', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Top Header */
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .app-title {
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-title span {
+      background: linear-gradient(135deg, #F0B90B 0%, #E0A800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .live-badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #E8F8F0;
+      color: var(--income);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--income);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Portfolio Hero Card */
+    .hero-card {
+      background: var(--dark-card-gradient);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      color: white;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 140px;
+      height: 140px;
+      background: rgba(240, 185, 11, 0.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .portfolio-label {
+      font-size: 13px;
+      opacity: 0.8;
+      font-weight: 300;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .portfolio-total {
+      font-size: 32px;
+      font-weight: 600;
+      margin: 6px 0 16px;
+      color: #FFFFFF;
+    }
+
+    .portfolio-total span {
+      font-size: 18px;
+      font-weight: 400;
+      opacity: 0.85;
+      margin-left: 4px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .summary-box {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .summary-sub {
+      font-size: 11px;
+      opacity: 0.75;
+      font-weight: 300;
+      margin-bottom: 2px;
+    }
+
+    .summary-val {
+      font-size: 15px;
+      font-weight: 600;
+      color: #FCD535;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      margin-top: 20px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-badge {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Holdings List */
+    .holding-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .holding-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      transition: transform 0.15s;
+    }
+
+    .holding-card:active {
+      transform: scale(0.99);
+    }
+
+    .asset-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .asset-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #F8F9FA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    .asset-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .asset-amount {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .asset-right {
+      text-align: right;
+    }
+
+    .asset-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .asset-unit-price {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Market Grid Top 10 */
+    .market-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .market-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .market-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .market-sym {
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .market-price {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .market-unit {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Auto Refresh Footer Note */
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="app-title">
+        <i data-lucide="coins" style="color: #F0B90B;"></i>
+        <span>Binance TH</span> Tracker
+      </div>
+      <div class="live-badge" onclick="fetchLivePrices()">
+        <div class="pulse-dot"></div>
+        <span id="syncText">Real-Time</span>
+      </div>
+    </header>
+
+    <!-- Portfolio Value Hero Card -->
+    <section class="hero-card">
+      <div class="portfolio-label">
+        <i data-lucide="wallet" style="width: 14px; height: 14px;"></i>
+        มูลค่าพอร์ตการลงทุนรวมสุทธิ
+      </div>
+      <div class="portfolio-total" id="totalPortfolioValue">
+        ฿0.00 <span>THB</span>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-box">
+          <div class="summary-sub">💵 เงินสดคงเหลือ (THB)</div>
+          <div class="summary-val" id="cashThbValue">฿0.00</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-sub">🪙 มูลค่าเหรียญดิจิทัลรวม</div>
+          <div class="summary-val" id="cryptoTotalValue">฿0.00</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-sub">🏦 กำไรที่กันไว้ (เงินสด)</div>
+          <div class="summary-val" id="profitReserveValue">฿0.00</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-sub">💼 เงินต้น (ทุนจัดสรรลงทุน)</div>
+          <div class="summary-val" id="principalValue">฿0.00</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-sub">📈 กำไรสะสมที่รับรู้แล้ว</div>
+          <div class="summary-val" id="realizedProfitValue">฿0.00</div>
+        </div>
+      </div>
+
+      <div class="summary-grid" style="margin-top:10px;">
+        <div class="summary-box">
+          <div class="summary-sub">💵 เงินต้นที่รอสัญญาณ (ลงทุนได้)</div>
+          <div class="summary-val" id="investableValue">฿0.00</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-sub">🥇 งบทองคำ (Gold Sleeve)</div>
+          <div class="summary-val" id="goldBudgetValue">฿0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gold Sleeve Card (PAXG / Binance TH) -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">
+          <i data-lucide="gem" style="width: 18px; height: 18px; color: #F0B90B;"></i>
+          ทองคำ — Gold Sleeve (PAXG/USDT)
+        </h2>
+        <span class="section-badge" id="goldStatusBadge">—</span>
+      </div>
+      <div id="goldContainer">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- Holdings Section (Dynamic) -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">
+          <i data-lucide="layers" style="width: 18px; height: 18px; color: #F0B90B;"></i>
+          สินทรัพย์ในพอร์ตของคุณ
+        </h2>
+        <span class="section-badge" id="holdingCountBadge">0 รายการ</span>
+      </div>
+
+      <div class="holding-list" id="holdingContainer">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- Top 10 Gainers (24h) -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">
+          <i data-lucide="flame" style="width: 18px; height: 18px; color: #F6465D;"></i>
+          เหรียญที่มูลค่าเพิ่มขึ้นสูงสุด 10 อันดับแรก (24 ชม.)
+        </h2>
+        <span class="section-badge" id="gainerCountBadge">0 รายการ</span>
+      </div>
+
+      <div class="holding-list" id="gainerContainer">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- Top 10 Crypto Market Prices -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">
+          <i data-lucide="trending-up" style="width: 18px; height: 18px; color: #0ECB81;"></i>
+          ราคาเหรียญ Top บน Binance TH
+        </h2>
+        <span class="section-badge">คู่เงินบาท (THB)</span>
+      </div>
+
+      <div class="market-grid" id="marketContainer">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <div class="footer-note" id="updateTimeLabel">
+      กำลังดึงข้อมูลล่าสุด...
+    </div>
+  </div>
+
+  <script>
+    // Mock Fallback Data (อัปเดตเป็นของจริงเมื่อดึง JSON)
+    // ข้อมูลสำรอง (จะถูกแทนที่ด้วยข้อมูลจริงจากบัญชีทันทีที่โหลด)
+    // ฝังข้อมูลจริง ณ เวลาที่สร้างไฟล์ (ยังดึงราคาสดได้เมื่อออนไลน์)
+    let appData = {
+  "updated_at": "2026-12-29 06:32:39",
+  "portfolio": {
+    "total_value_thb": 15558.703401561483,
+    "cash_thb": 413.75458,
+    "crypto_value_thb": 15144.948821561482,
+    "holdings": [
+      {
+        "asset": "ASTER",
+        "pair": "ASTERTHB",
+        "amount": 215.589675,
+        "price_thb": 13.3,
+        "value_thb": 2867.3426775000003,
+        "change_24h_pct": -0.075,
+        "high_24h": 13.32,
+        "low_24h": 13.3,
+        "volume_thb": 3048.6339
+      },
+      {
+        "asset": "SOL",
+        "pair": "SOLTHB",
+        "amount": 0.009,
+        "price_thb": 2051.53,
+        "value_thb": 18.46377,
+        "change_24h_pct": 2.185,
+        "high_24h": 2053.37,
+        "low_24h": 1980.0,
+        "volume_thb": 1739379.1314
+      },
+      {
+        "asset": "USDC",
+        "pair": "USDCTHB",
+        "amount": 88.0,
+        "price_thb": 34.06,
+        "value_thb": 2997.28,
+        "change_24h_pct": -0.117,
+        "high_24h": 34.11,
+        "low_24h": 34.01,
+        "volume_thb": 39823737.83
+      },
+      {
+        "asset": "BNB",
+        "pair": "BNBTHB",
+        "amount": 0.1986,
+        "price_thb": 15783.25,
+        "value_thb": 3134.55345,
+        "change_24h_pct": 1.175,
+        "high_24h": 15792.66,
+        "low_24h": 15405.17,
+        "volume_thb": 1104303.3962
+      },
+      {
+        "asset": "PAXG",
+        "pair": "PAXGUSDT",
+        "amount": 8.74e-05,
+        "price_thb": 122419.6092,
+        "value_thb": 10.69947384408,
+        "change_24h_pct": 0.0,
+        "high_24h": 0.0,
+        "low_24h": 0.0,
+        "volume_thb": 0.0
+      },
+      {
+        "asset": "USDT",
+        "pair": "USDTTHB",
+        "amount": 61.43400937,
+        "price_thb": 34.02,
+        "value_thb": 2089.9849987674,
+        "change_24h_pct": -0.147,
+        "high_24h": 34.08,
+        "low_24h": 33.99,
+        "volume_thb": 372274036.35
+      },
+      {
+        "asset": "VELO",
+        "pair": "VELOTHB",
+        "amount": 0.0325,
+        "price_thb": 0.0436,
+        "value_thb": 0.001417,
+        "change_24h_pct": 0.693,
+        "high_24h": 0.0447,
+        "low_24h": 0.04,
+        "volume_thb": 1879261.9844
+      },
+      {
+        "asset": "BTC",
+        "pair": "BTCTHB",
+        "amount": 0.00061845,
+        "price_thb": 1668806.0,
+        "value_thb": 1032.0730707,
+        "change_24h_pct": 1.223,
+        "high_24h": 1676681.0,
+        "low_24h": 1626149.0,
+        "volume_thb": 43499754.0045
+      },
+      {
+        "asset": "ETH",
+        "pair": "ETHTHB",
+        "amount": 0.05583825,
+        "price_thb": 53625.0,
+        "value_thb": 2994.32615625,
+        "change_24h_pct": 1.296,
+        "high_24h": 53971.0,
+        "low_24h": 51905.0,
+        "volume_thb": 13885678.716
+      },
+      {
+        "asset": "XRP",
+        "pair": "XRPTHB",
+        "amount": 0.008575,
+        "price_thb": 26.1,
+        "value_thb": 0.2238075,
+        "change_24h_pct": -1.769,
+        "high_24h": 26.8,
+        "low_24h": 25.73,
+        "volume_thb": 2461672.3809
+      }
+    ],
+    "profit_reserve_thb": 385.85,
+    "investable_thb": 27.91,
+    "principal_thb": 15172.86,
+    "realized_profit_thb": -292.04
+  },
+  "gold": {
+    "symbol": "PAXGUSDT",
+    "price_usd": 3598.46,
+    "price_thb": 122419.61,
+    "change_24h_pct": 0.419,
+    "high_24h_usd": 3598.91,
+    "low_24h_usd": 3565.0,
+    "holding_amount": 8.74e-05,
+    "holding_value_thb": 10.7,
+    "sleeve_budget_thb": 2100.0,
+    "position": "CASH",
+    "entry_price_usd": null,
+    "ema10": 3609.26,
+    "ema30": 3659.32,
+    "ma200": 4075.43,
+    "trend_up": false,
+    "ema_above": false,
+    "live": true,
+    "last_check": "2026-12-29 12:00",
+    "recent_trades": [],
+    "chart": [
+      {
+        "d": "2026-10-01",
+        "c": 4191.91,
+        "e10": 4232.37,
+        "e30": 4304.17,
+        "m200": 4400.88
+      },
+      {
+        "d": "2026-10-02",
+        "c": 4152.58,
+        "e10": 4217.86,
+        "e30": 4294.39,
+        "m200": 4396.63
+      },
+      {
+        "d": "2026-10-03",
+        "c": 4148.2,
+        "e10": 4205.2,
+        "e30": 4284.95,
+        "m200": 4392.41
+      },
+      {
+        "d": "2026-10-04",
+        "c": 4148.0,
+        "e10": 4194.8,
+        "e30": 4276.12,
+        "m200": 4389.01
+      },
+      {
+        "d": "2026-10-05",
+        "c": 4143.01,
+        "e10": 4185.38,
+        "e30": 4267.53,
+        "m200": 4386.46
+      },
+      {
+        "d": "2026-10-06",
+        "c": 4170.72,
+        "e10": 4182.71,
+        "e30": 4261.29,
+        "m200": 4384.76
+      },
+      {
+        "d": "2026-10-07",
+        "c": 4120.2,
+        "e10": 4171.35,
+        "e30": 4252.18,
+        "m200": 4382.85
+      },
+      {
+        "d": "2026-10-08",
+        "c": 4149.03,
+        "e10": 4167.29,
+        "e30": 4245.53,
+        "m200": 4381.22
+      },
+      {
+        "d": "2026-10-09",
+        "c": 4187.18,
+        "e10": 4170.91,
+        "e30": 4241.76,
+        "m200": 4379.92
+      },
+      {
+        "d": "2026-10-10",
+        "c": 4186.0,
+        "e10": 4173.65,
+        "e30": 4238.17,
+        "m200": 4378.1
+      },
+      {
+        "d": "2026-10-11",
+        "c": 4189.18,
+        "e10": 4176.47,
+        "e30": 4235.01,
+        "m200": 4376.53
+      },
+      {
+        "d": "2026-10-12",
+        "c": 4172.66,
+        "e10": 4175.78,
+        "e30": 4230.98,
+        "m200": 4375.34
+      },
+      {
+        "d": "2026-10-13",
+        "c": 4159.91,
+        "e10": 4172.9,
+        "e30": 4226.4,
+        "m200": 4373.63
+      },
+      {
+        "d": "2026-10-14",
+        "c": 4123.01,
+        "e10": 4163.83,
+        "e30": 4219.73,
+        "m200": 4371.74
+      },
+      {
+        "d": "2026-10-15",
+        "c": 4158.19,
+        "e10": 4162.8,
+        "e30": 4215.76,
+        "m200": 4370.26
+      },
+      {
+        "d": "2026-10-16",
+        "c": 4162.7,
+        "e10": 4162.78,
+        "e30": 4212.33,
+        "m200": 4368.51
+      },
+      {
+        "d": "2026-10-17",
+        "c": 4155.26,
+        "e10": 4161.41,
+        "e30": 4208.65,
+        "m200": 4365.84
+      },
+      {
+        "d": "2026-10-18",
+        "c": 4178.9,
+        "e10": 4164.59,
+        "e30": 4206.73,
+        "m200": 4362.9
+      },
+      {
+        "d": "2026-10-19",
+        "c": 4133.66,
+        "e10": 4158.97,
+        "e30": 4202.02,
+        "m200": 4360.22
+      },
+      {
+        "d": "2026-10-20",
+        "c": 4122.25,
+        "e10": 4152.29,
+        "e30": 4196.87,
+        "m200": 4357.59
+      },
+      {
+        "d": "2026-10-21",
+        "c": 4128.04,
+        "e10": 4147.88,
+        "e30": 4192.43,
+        "m200": 4354.99
+      },
+      {
+        "d": "2026-10-22",
+        "c": 4036.1,
+        "e10": 4127.56,
+        "e30": 4182.35,
+        "m200": 4352.17
+      },
+      {
+        "d": "2026-10-23",
+        "c": 4003.77,
+        "e10": 4105.05,
+        "e30": 4170.82,
+        "m200": 4348.97
+      },
+      {
+        "d": "2026-10-24",
+        "c": 4004.01,
+        "e10": 4086.68,
+        "e30": 4160.06,
+        "m200": 4344.94
+      },
+      {
+        "d": "2026-10-25",
+        "c": 4010.98,
+        "e10": 4072.92,
+        "e30": 4150.44,
+        "m200": 4341.48
+      },
+      {
+        "d": "2026-10-26",
+        "c": 4017.66,
+        "e10": 4062.87,
+        "e30": 4141.88,
+        "m200": 4337.83
+      },
+      {
+        "d": "2026-10-27",
+        "c": 4068.94,
+        "e10": 4063.97,
+        "e30": 4137.17,
+        "m200": 4334.51
+      },
+      {
+        "d": "2026-10-28",
+        "c": 4055.83,
+        "e10": 4062.49,
+        "e30": 4131.92,
+        "m200": 4331.13
+      },
+      {
+        "d": "2026-10-29",
+        "c": 4014.37,
+        "e10": 4053.74,
+        "e30": 4124.34,
+        "m200": 4327.92
+      },
+      {
+        "d": "2026-10-30",
+        "c": 3901.71,
+        "e10": 4026.1,
+        "e30": 4109.98,
+        "m200": 4323.72
+      },
+      {
+        "d": "2026-10-31",
+        "c": 3899.27,
+        "e10": 4003.04,
+        "e30": 4096.38,
+        "m200": 4319.09
+      },
+      {
+        "d": "2026-11-01",
+        "c": 3910.91,
+        "e10": 3986.29,
+        "e30": 4084.42,
+        "m200": 4314.59
+      },
+      {
+        "d": "2026-11-02",
+        "c": 3952.77,
+        "e10": 3980.2,
+        "e30": 4075.92,
+        "m200": 4310.47
+      },
+      {
+        "d": "2026-11-03",
+        "c": 3946.4,
+        "e10": 3974.05,
+        "e30": 4067.57,
+        "m200": 4306.1
+      },
+      {
+        "d": "2026-11-04",
+        "c": 4061.47,
+        "e10": 3989.95,
+        "e30": 4067.17,
+        "m200": 4302.53
+      },
+      {
+        "d": "2026-11-05",
+        "c": 4082.87,
+        "e10": 4006.84,
+        "e30": 4068.19,
+        "m200": 4299.25
+      },
+      {
+        "d": "2026-11-06",
+        "c": 4061.77,
+        "e10": 4016.83,
+        "e30": 4067.77,
+        "m200": 4295.52
+      },
+      {
+        "d": "2026-11-07",
+        "c": 4064.8,
+        "e10": 4025.55,
+        "e30": 4067.58,
+        "m200": 4292.21
+      },
+      {
+        "d": "2026-11-08",
+        "c": 4051.41,
+        "e10": 4030.25,
+        "e30": 4066.54,
+        "m200": 4288.89
+      },
+      {
+        "d": "2026-11-09",
+        "c": 4125.29,
+        "e10": 4047.53,
+        "e30": 4070.33,
+        "m200": 4286.1
+      },
+      {
+        "d": "2026-11-10",
+        "c": 4033.79,
+        "e10": 4045.03,
+        "e30": 4067.97,
+        "m200": 4282.78
+      },
+      {
+        "d": "2026-11-11",
+        "c": 3974.9,
+        "e10": 4032.28,
+        "e30": 4061.97,
+        "m200": 4279.21
+      },
+      {
+        "d": "2026-11-12",
+        "c": 3882.68,
+        "e10": 4005.08,
+        "e30": 4050.4,
+        "m200": 4275.26
+      },
+      {
+        "d": "2026-11-13",
+        "c": 3878.37,
+        "e10": 3982.04,
+        "e30": 4039.3,
+        "m200": 4271.23
+      },
+      {
+        "d": "2026-11-14",
+        "c": 3801.1,
+        "e10": 3949.14,
+        "e30": 4023.93,
+        "m200": 4267.29
+      },
+      {
+        "d": "2026-11-15",
+        "c": 3887.59,
+        "e10": 3937.95,
+        "e30": 4015.14,
+        "m200": 4263.95
+      },
+      {
+        "d": "2026-11-16",
+        "c": 3850.89,
+        "e10": 3922.12,
+        "e30": 4004.54,
+        "m200": 4260.11
+      },
+      {
+        "d": "2026-11-17",
+        "c": 3842.87,
+        "e10": 3907.71,
+        "e30": 3994.11,
+        "m200": 4256.31
+      },
+      {
+        "d": "2026-11-18",
+        "c": 3736.31,
+        "e10": 3876.55,
+        "e30": 3977.48,
+        "m200": 4252.0
+      },
+      {
+        "d": "2026-11-19",
+        "c": 3600.49,
+        "e10": 3826.36,
+        "e30": 3953.16,
+        "m200": 4246.97
+      },
+      {
+        "d": "2026-11-20",
+        "c": 3539.71,
+        "e10": 3774.24,
+        "e30": 3926.48,
+        "m200": 4242.09
+      },
+      {
+        "d": "2026-11-21",
+        "c": 3554.94,
+        "e10": 3734.37,
+        "e30": 3902.51,
+        "m200": 4236.94
+      },
+      {
+        "d": "2026-11-22",
+        "c": 3578.89,
+        "e10": 3706.1,
+        "e30": 3881.63,
+        "m200": 4231.4
+      },
+      {
+        "d": "2026-11-23",
+        "c": 3626.28,
+        "e10": 3691.59,
+        "e30": 3865.16,
+        "m200": 4226.05
+      },
+      {
+        "d": "2026-11-24",
+        "c": 3547.24,
+        "e10": 3665.34,
+        "e30": 3844.65,
+        "m200": 4220.25
+      },
+      {
+        "d": "2026-11-25",
+        "c": 3575.06,
+        "e10": 3648.93,
+        "e30": 3827.25,
+        "m200": 4214.56
+      },
+      {
+        "d": "2026-11-26",
+        "c": 3561.46,
+        "e10": 3633.02,
+        "e30": 3810.11,
+        "m200": 4208.93
+      },
+      {
+        "d": "2026-11-27",
+        "c": 3654.18,
+        "e10": 3636.87,
+        "e30": 3800.05,
+        "m200": 4203.42
+      },
+      {
+        "d": "2026-11-28",
+        "c": 3652.41,
+        "e10": 3639.7,
+        "e30": 3790.52,
+        "m200": 4198.12
+      },
+      {
+        "d": "2026-11-29",
+        "c": 3686.73,
+        "e10": 3648.25,
+        "e30": 3783.83,
+        "m200": 4193.11
+      },
+      {
+        "d": "2026-11-30",
+        "c": 3614.57,
+        "e10": 3642.12,
+        "e30": 3772.91,
+        "m200": 4187.93
+      },
+      {
+        "d": "2026-12-01",
+        "c": 3591.72,
+        "e10": 3632.96,
+        "e30": 3761.22,
+        "m200": 4183.17
+      },
+      {
+        "d": "2026-12-02",
+        "c": 3633.97,
+        "e10": 3633.14,
+        "e30": 3753.01,
+        "m200": 4178.65
+      },
+      {
+        "d": "2026-12-03",
+        "c": 3715.51,
+        "e10": 3648.12,
+        "e30": 3750.59,
+        "m200": 4174.55
+      },
+      {
+        "d": "2026-12-04",
+        "c": 3754.38,
+        "e10": 3667.44,
+        "e30": 3750.83,
+        "m200": 4170.44
+      },
+      {
+        "d": "2026-12-05",
+        "c": 3753.93,
+        "e10": 3683.16,
+        "e30": 3751.03,
+        "m200": 4166.75
+      },
+      {
+        "d": "2026-12-06",
+        "c": 3782.33,
+        "e10": 3701.19,
+        "e30": 3753.05,
+        "m200": 4162.95
+      },
+      {
+        "d": "2026-12-07",
+        "c": 3758.26,
+        "e10": 3711.57,
+        "e30": 3753.39,
+        "m200": 4159.1
+      },
+      {
+        "d": "2026-12-08",
+        "c": 3732.24,
+        "e10": 3715.33,
+        "e30": 3752.02,
+        "m200": 4155.26
+      },
+      {
+        "d": "2026-12-09",
+        "c": 3798.13,
+        "e10": 3730.38,
+        "e30": 3755.0,
+        "m200": 4151.61
+      },
+      {
+        "d": "2026-12-10",
+        "c": 3651.35,
+        "e10": 3716.01,
+        "e30": 3748.31,
+        "m200": 4147.06
+      },
+      {
+        "d": "2026-12-11",
+        "c": 3703.78,
+        "e10": 3713.79,
+        "e30": 3745.44,
+        "m200": 4142.82
+      },
+      {
+        "d": "2026-12-12",
+        "c": 3705.48,
+        "e10": 3712.28,
+        "e30": 3742.86,
+        "m200": 4138.74
+      },
+      {
+        "d": "2026-12-13",
+        "c": 3715.15,
+        "e10": 3712.8,
+        "e30": 3741.07,
+        "m200": 4135.08
+      },
+      {
+        "d": "2026-12-14",
+        "c": 3646.32,
+        "e10": 3700.71,
+        "e30": 3734.96,
+        "m200": 4130.87
+      },
+      {
+        "d": "2026-12-15",
+        "c": 3680.45,
+        "e10": 3697.03,
+        "e30": 3731.44,
+        "m200": 4126.6
+      },
+      {
+        "d": "2026-12-16",
+        "c": 3646.78,
+        "e10": 3687.89,
+        "e30": 3725.98,
+        "m200": 4122.21
+      },
+      {
+        "d": "2026-12-17",
+        "c": 3673.37,
+        "e10": 3685.25,
+        "e30": 3722.59,
+        "m200": 4117.9
+      },
+      {
+        "d": "2026-12-18",
+        "c": 3634.05,
+        "e10": 3675.94,
+        "e30": 3716.87,
+        "m200": 4113.66
+      },
+      {
+        "d": "2026-12-19",
+        "c": 3636.89,
+        "e10": 3668.84,
+        "e30": 3711.71,
+        "m200": 4109.49
+      },
+      {
+        "d": "2026-12-20",
+        "c": 3652.92,
+        "e10": 3665.95,
+        "e30": 3707.92,
+        "m200": 4105.5
+      },
+      {
+        "d": "2026-12-21",
+        "c": 3607.16,
+        "e10": 3655.26,
+        "e30": 3701.42,
+        "m200": 4101.25
+      },
+      {
+        "d": "2026-12-22",
+        "c": 3592.73,
+        "e10": 3643.89,
+        "e30": 3694.41,
+        "m200": 4097.61
+      },
+      {
+        "d": "2026-12-23",
+        "c": 3596.51,
+        "e10": 3635.28,
+        "e30": 3688.09,
+        "m200": 4094.09
+      },
+      {
+        "d": "2026-12-24",
+        "c": 3613.1,
+        "e10": 3631.24,
+        "e30": 3683.25,
+        "m200": 4090.47
+      },
+      {
+        "d": "2026-12-25",
+        "c": 3614.36,
+        "e10": 3628.17,
+        "e30": 3678.81,
+        "m200": 4086.99
+      },
+      {
+        "d": "2026-12-26",
+        "c": 3616.66,
+        "e10": 3626.08,
+        "e30": 3674.8,
+        "m200": 4083.98
+      },
+      {
+        "d": "2026-12-27",
+        "c": 3598.69,
+        "e10": 3621.1,
+        "e30": 3669.89,
+        "m200": 4081.72
+      },
+      {
+        "d": "2026-12-28",
+        "c": 3584.09,
+        "e10": 3614.37,
+        "e30": 3664.35,
+        "m200": 4078.56
+      },
+      {
+        "d": "2026-12-29",
+        "c": 3598.46,
+        "e10": 3611.48,
+        "e30": 3660.1,
+        "m200": 4075.49
+      }
+    ]
+  },
+  "top_markets": [
+    {
+      "symbol": "BTCTHB",
+      "name": "Bitcoin",
+      "code": "BTC",
+      "icon": "\ud83e\ude99",
+      "price_thb": 1668806.0
+    },
+    {
+      "symbol": "ETHTHB",
+      "name": "Ethereum",
+      "code": "ETH",
+      "icon": "\ud83d\udc8e",
+      "price_thb": 53625.0
+    },
+    {
+      "symbol": "SOLTHB",
+      "name": "Solana",
+      "code": "SOL",
+      "icon": "\u2600\ufe0f",
+      "price_thb": 2051.53
+    },
+    {
+      "symbol": "BNBTHB",
+      "name": "BNB",
+      "code": "BNB",
+      "icon": "\ud83d\udd36",
+      "price_thb": 15783.25
+    },
+    {
+      "symbol": "XRPTHB",
+      "name": "Ripple",
+      "code": "XRP",
+      "icon": "\u26a1",
+      "price_thb": 26.1
+    },
+    {
+      "symbol": "USDTTHB",
+      "name": "Tether USD",
+      "code": "USDT",
+      "icon": "\ud83d\udcb5",
+      "price_thb": 34.02
+    },
+    {
+      "symbol": "USDCTHB",
+      "name": "USD Coin",
+      "code": "USDC",
+      "icon": "\ud83d\udcb3",
+      "price_thb": 34.06
+    },
+    {
+      "symbol": "ASTERTHB",
+      "name": "Aster",
+      "code": "ASTER",
+      "icon": "\u2728",
+      "price_thb": 13.3
+    },
+    {
+      "symbol": "ATHTHB",
+      "name": "Aethir",
+      "code": "ATH",
+      "icon": "\ud83d\ude80",
+      "price_thb": 0.088
+    },
+    {
+      "symbol": "VELOTHB",
+      "name": "Velo",
+      "code": "VELO",
+      "icon": "\ud83c\udf10",
+      "price_thb": 0.0436
+    },
+    {
+      "symbol": "PLUMETHB",
+      "name": "Plume",
+      "code": "PLUME",
+      "icon": "\ud83e\udeb6",
+      "price_thb": 0.274
+    },
+    {
+      "symbol": "ZENTTHB",
+      "name": "Zentry",
+      "code": "ZENT",
+      "icon": "\ud83c\udfae",
+      "price_thb": 0.0319
+    }
+  ],
+  "top_gainers": [
+    {
+      "symbol": "SOLTHB",
+      "code": "SOL",
+      "price_thb": 2051.53,
+      "change_24h_pct": 2.185,
+      "high_24h": 2053.37,
+      "low_24h": 1980.0,
+      "volume_thb": 1739379.1314
+    },
+    {
+      "symbol": "ETHTHB",
+      "code": "ETH",
+      "price_thb": 53625.0,
+      "change_24h_pct": 1.296,
+      "high_24h": 53971.0,
+      "low_24h": 51905.0,
+      "volume_thb": 13885678.716
+    },
+    {
+      "symbol": "BTCTHB",
+      "code": "BTC",
+      "price_thb": 1668806.0,
+      "change_24h_pct": 1.223,
+      "high_24h": 1676681.0,
+      "low_24h": 1626149.0,
+      "volume_thb": 43499754.0045
+    },
+    {
+      "symbol": "BNBTHB",
+      "code": "BNB",
+      "price_thb": 15783.25,
+      "change_24h_pct": 1.175,
+      "high_24h": 15792.66,
+      "low_24h": 15405.17,
+      "volume_thb": 1104303.3962
+    },
+    {
+      "symbol": "ATHTHB",
+      "code": "ATH",
+      "price_thb": 0.088,
+      "change_24h_pct": 1.149,
+      "high_24h": 0.089,
+      "low_24h": 0.085,
+      "volume_thb": 9141.953311
+    },
+    {
+      "symbol": "VELOTHB",
+      "code": "VELO",
+      "price_thb": 0.0436,
+      "change_24h_pct": 0.693,
+      "high_24h": 0.0447,
+      "low_24h": 0.04,
+      "volume_thb": 1879261.9844
+    },
+    {
+      "symbol": "ASTERTHB",
+      "code": "ASTER",
+      "price_thb": 13.3,
+      "change_24h_pct": -0.075,
+      "high_24h": 13.32,
+      "low_24h": 13.3,
+      "volume_thb": 3048.6339
+    },
+    {
+      "symbol": "USDCTHB",
+      "code": "USDC",
+      "price_thb": 34.06,
+      "change_24h_pct": -0.117,
+      "high_24h": 34.11,
+      "low_24h": 34.01,
+      "volume_thb": 39823737.83
+    },
+    {
+      "symbol": "USDTTHB",
+      "code": "USDT",
+      "price_thb": 34.02,
+      "change_24h_pct": -0.147,
+      "high_24h": 34.08,
+      "low_24h": 33.99,
+      "volume_thb": 372274036.35
+    },
+    {
+      "symbol": "XRPTHB",
+      "code": "XRP",
+      "price_thb": 26.1,
+      "change_24h_pct": -1.769,
+      "high_24h": 26.8,
+      "low_24h": 25.73,
+      "volume_thb": 2461672.3809
+    }
+  ]
+};
+
+    // ไอคอนประจำเหรียญ (เหรียญใหม่ที่ไม่อยู่ในลิสต์จะใช้ 🪙 อัตโนมัติ)
+    const ICONS = {
+      BTC: "🪙", ETH: "💎", SOL: "☀️", BNB: "🔶", XRP: "⚡",
+      USDT: "💵", USDC: "💳", ASTER: "✨", ATH: "🚀", VELO: "🌐",
+      PLUME: "🪶", ZENT: "🎮"
+    };
+
+    // แสดง error ให้เห็นบนหน้าจอ (ไว้แจ้งปัญหา ไม่ให้หน้าจอว่างเงียบ ๆ)
+    function showErr(msg) {
+      let b = document.getElementById('errBanner');
+      if (!b) {
+        b = document.createElement('div');
+        b.id = 'errBanner';
+        b.style.cssText = 'background:#F6465D;color:#fff;padding:8px 12px;border-radius:8px;margin:8px;font-size:12px;word-break:break-word';
+        document.body.insertBefore(b, document.body.firstChild);
+      }
+      b.innerText = '⚠️ ' + msg;
+    }
+    window.addEventListener('error', e => showErr(e.message || 'script error'));
+
+    // ดึงรายการเหรียญ/ยอดเงิน "จริงจากบัญชี Binance TH" (ไฟล์ crypto_data.json สร้างจาก API จริงทุก 5 นาที)
+    const DATA_SOURCES = [
+      "./crypto_data.json",
+      "https://thundernui23-boop.github.io/crypto-tracker/crypto_data.json"
+    ];
+
+    async function loadLivePortfolio() {
+      for (const src of DATA_SOURCES) {
+      try {
+        const res = await fetch(`${src}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const live = await res.json();
+        if (live && live.portfolio && Array.isArray(live.portfolio.holdings)) {
+          appData.portfolio.holdings = live.portfolio.holdings;
+          appData.portfolio.cash_thb = live.portfolio.cash_thb;
+          appData.portfolio.crypto_value_thb = live.portfolio.crypto_value_thb;
+          appData.portfolio.total_value_thb = live.portfolio.total_value_thb;
+          appData.portfolio.profit_reserve_thb = live.portfolio.profit_reserve_thb || 0;
+          appData.portfolio.investable_thb = live.portfolio.investable_thb || 0;
+          appData.portfolio.principal_thb = live.portfolio.principal_thb || 0;
+          appData.portfolio.realized_profit_thb = live.portfolio.realized_profit_thb || 0;
+          if (live.gold) appData.gold = live.gold;
+          if (Array.isArray(live.top_markets) && live.top_markets.length) appData.top_markets = live.top_markets;
+          if (live.updated_at) appData.portfolio.updated_at = live.updated_at;
+          renderDashboard();
+          document.getElementById('syncText').innerText = "ตรงกับบัญชีจริง";
+          return;
+        }
+      } catch (err) {
+        console.warn("โหลดจาก", src, "ไม่สำเร็จ:", err);
+      }
+      }
+      document.getElementById('syncText').innerText = "ข้อมูลสำรอง";
+    }
+
+    async function fetchLivePrices() {
+      document.getElementById('syncText').innerText = "กำลังอัปเดต...";
+      try {
+        // ดึงราคา Real-Time ตรงจาก Binance TH Public API
+        const res = await fetch("https://api.binance.th/api/v1/ticker/price");
+        const prices = await res.json();
+        const priceMap = {};
+        prices.forEach(p => {
+          priceMap[p.symbol] = parseFloat(p.price);
+        });
+
+        // อัปเดตราคาใน Top Markets
+        appData.top_markets.forEach(m => {
+          if (priceMap[m.symbol]) {
+            m.price_thb = priceMap[m.symbol];
+          }
+        });
+
+        // อัปเดตมูลค่าพอร์ตตามราคา Real-Time (รองรับสินทรัพย์ที่ไม่มีคู่เงินบาท เช่น ทองคำ PAXG)
+        let cryptoTotal = 0;
+        const usdtRateRT = priceMap["USDTTHB"] || priceMap["USDCTHB"] || 34.0;
+        appData.portfolio.holdings.forEach(h => {
+          let livePrice;
+          if (h.pair && String(h.pair).endsWith("THB")) {
+            livePrice = priceMap[h.pair] || h.price_thb;
+          } else {
+            const base = priceMap[`${h.asset}USDT`] || priceMap[`${h.asset}USDC`];
+            livePrice = base ? base * usdtRateRT : h.price_thb;
+          }
+          if (h.asset === "USDT") livePrice = usdtRateRT;
+          if (h.asset === "USDC") livePrice = priceMap["USDCTHB"] || usdtRateRT;
+          h.price_thb = livePrice;
+          h.value_thb = h.amount * livePrice;
+          cryptoTotal += h.value_thb;
+        });
+
+        // อัปเดตราคาทองคำ (Gold Sleeve) ให้เป็น Real-Time ด้วย
+        if (appData.gold && priceMap["PAXGUSDT"]) {
+          appData.gold.price_usd = priceMap["PAXGUSDT"];
+          appData.gold.price_thb = priceMap["PAXGUSDT"] * usdtRateRT;
+        }
+
+        appData.portfolio.crypto_value_thb = cryptoTotal;
+        appData.portfolio.total_value_thb = appData.portfolio.cash_thb + cryptoTotal;
+        appData.updated_at = new Date().toLocaleTimeString('th-TH');
+
+        renderDashboard();
+        document.getElementById('syncText').innerText = "Real-Time";
+      } catch (err) {
+        console.error("Live fetch error:", err);
+        document.getElementById('syncText').innerText = "พร้อมใช้งาน";
+      }
+    }
+
+    function renderGoldCard() {
+      const g = appData.gold || {};
+      const badge = document.getElementById('goldStatusBadge');
+      const c = document.getElementById('goldContainer');
+      if (!c) return;
+      const gb = document.getElementById('goldBudgetValue');
+      if (gb) gb.innerText = `฿${(g.sleeve_budget_thb || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}`;
+      if (!g || g.error || !g.price_usd) {
+        c.innerHTML = '<div class="footer-note">กำลังโหลดข้อมูลทองคำ...</div>';
+        if (badge) badge.innerText = "—";
+        return;
+      }
+      const held = g.position === "PAXG";
+      if (badge) badge.innerText = (g.live ? "เทรดจริง" : "ทดสอบ") + (held ? " · ถือทอง" : " · รอสัญญาณ");
+      const chg = g.change_24h_pct || 0;
+      const chgColor = chg >= 0 ? '#0ECB81' : '#F6465D';
+      const trend = !!g.trend_up;
+      const emaUp = !!g.ema_above;
+      const canEnter = trend && emaUp;
+      const fmt = (v, d = 2) => (Number(v) || 0).toLocaleString('th-TH', { minimumFractionDigits: d, maximumFractionDigits: d });
+      let html = `
+        <div class="holding-card">
+          <div class="asset-left">
+            <div class="asset-icon-box">🥇</div>
+            <div>
+              <div class="asset-title">ทองคำ PAXG${held ? " · ถืออยู่ " + fmt(g.holding_amount, 5) + " ออนซ์" : ""}</div>
+              <div class="asset-amount">$${fmt(g.price_usd)} ต่อทรอยออนซ์ <span style="color:${chgColor}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%/24 ชม.</span></div>
+              <div class="asset-amount">คิดเป็นเงินบาท ≈ ฿${fmt(g.price_thb)} ต่อออนซ์</div>
+            </div>
+          </div>
+          <div class="asset-right">
+            <div class="asset-value">${held ? "฿" + fmt(g.holding_value_thb) : "฿0.00"}</div>
+            <div class="asset-unit-price">${held && g.entry_price_usd ? "เข้า @ $" + fmt(g.entry_price_usd) : "ยังไม่เข้า (รอสัญญาณ)"}</div>
+          </div>
+        </div>
+        <div class="holding-card" style="display:block;">
+          <div class="asset-title" style="margin-bottom:6px;">🔎 สถานะบอททอง — ตรวจสัญญาณทุก 4 ชั่วโมง</div>
+          <div class="asset-amount">เทรนด์ใหญ่ (ราคาเทียบ MA200): <b style="color:${trend ? '#0ECB81' : '#F6465D'}">${trend ? "ขาขึ้น ✓ เข้าได้" : "ขาลง ✗ ห้ามเข้า"}</b></div>
+          <div class="asset-amount">ราคา $${fmt(g.price_usd, 0)} · EMA10 ${fmt(g.ema10, 0)} · EMA30 ${fmt(g.ema30, 0)} · MA200 ${fmt(g.ma200, 0)}</div>
+          <div class="asset-amount">สัญญาณ EMA10/EMA30: <b style="color:${emaUp ? '#0ECB81' : '#F6465D'}">${emaUp ? "ตัดขึ้นอยู่ ✓" : "ยังต่ำกว่า ✗"}</b></div>
+          <div class="asset-amount">${canEnter ? "🟢 เงื่อนไขครบ — บอทจะเข้าซื้ออัตโนมัติ" : "⏳ เงื่อนไขเข้า: (1) ราคายืนเหนือ MA200 + (2) EMA10 ตัดขึ้น EMA30"}</div>
+          <div class="asset-amount">งบต่อรอบ ฿${fmt(g.sleeve_budget_thb, 0)} · โหมด ${g.live ? "เทรดจริง" : "ทดสอบ"} · ตรวจล่าสุด ${g.last_check || "-"}</div>
+        </div>
+        <div id="goldChart" style="margin-top:10px;"></div>`;
+      c.innerHTML = html;
+      try { renderGoldChart(); } catch (e) { console.error("gold chart:", e); }
+    }
+
+    // กราฟเส้น 90 วัน: ราคาทอง vs EMA10 / EMA30 / MA200 (วาด SVG เอง ไม่ใช้ไลบรารีภายนอก)
+    function renderGoldChart() {
+      const box = document.getElementById('goldChart');
+      if (!box) return;
+      const g = appData.gold || {};
+      const ch = g.chart || [];
+      if (ch.length < 10) {
+        box.innerHTML = '<div class="footer-note">กำลังโหลดกราฟเส้น...</div>';
+        return;
+      }
+      const COL = { c: '#2B6CB0', e10: '#0ECB81', e30: '#F0A800', m200: '#8B5CF6' };
+      const W = 720, H = 300, padL = 60, padR = 14, padT = 14, padB = 28;
+      const all = [];
+      ch.forEach(p => all.push(p.c, p.e10, p.e30, p.m200));
+      let min = Math.min.apply(null, all), max = Math.max.apply(null, all);
+      const pad = (max - min) * 0.08 || 1; min -= pad; max += pad;
+      const X = i => padL + i * (W - padL - padR) / (ch.length - 1);
+      const Y = v => padT + (max - v) * (H - padT - padB) / (max - min);
+      const path = key => ch.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(p[key]).toFixed(1)).join(' ');
+      let grid = '';
+      for (let k = 0; k <= 4; k++) {
+        const v = min + (max - min) * k / 4, y = Y(v);
+        grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#E6EAF0" stroke-width="1"/>';
+        grid += '<text x="' + (padL - 6) + '" y="' + (y + 3.5).toFixed(1) + '" font-size="10" fill="#707A8A" text-anchor="end">' + v.toFixed(0) + '</text>';
+      }
+      const last = ch[ch.length - 1];
+      let dots = '';
+      ['c', 'e10', 'e30', 'm200'].forEach(k => {
+        dots += '<circle cx="' + X(ch.length - 1).toFixed(1) + '" cy="' + Y(last[k]).toFixed(1) + '" r="3" fill="' + COL[k] + '"/>';
+      });
+      box.innerHTML = `
+        <div class="holding-card" style="display:block;">
+          <div class="asset-title" style="margin-bottom:2px;">📈 กราฟเส้น 90 วัน — ราคาทอง vs EMA10 / EMA30 / MA200</div>
+          <div class="asset-amount">${ch[0].d} → ${last.d} (ราคาล่าสุด $${last.c.toLocaleString('th-TH')})</div>
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+            ${grid}
+            <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#CFD6E2"/>
+            <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#CFD6E2"/>
+            <path d="${path('c')}" fill="none" stroke="${COL.c}" stroke-width="2.2"/>
+            <path d="${path('e10')}" fill="none" stroke="${COL.e10}" stroke-width="1.8"/>
+            <path d="${path('e30')}" fill="none" stroke="${COL.e30}" stroke-width="1.8"/>
+            <path d="${path('m200')}" fill="none" stroke="${COL.m200}" stroke-width="1.8"/>
+            ${dots}
+          </svg>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;">
+            <span style="color:${COL.c};">■ ราคาปิด</span>
+            <span style="color:${COL.e10};">■ EMA10 (เส้นเร็ว)</span>
+            <span style="color:${COL.e30};">■ EMA30 (เส้นช้า)</span>
+            <span style="color:${COL.m200};">■ MA200 (เทรนด์ใหญ่)</span>
+          </div>
+          <div class="asset-amount" style="margin-top:6px;">💡 จุดที่ EMA10 สีเขียวตัดขึ้นเหนือ EMA30 สีทอง = สัญญาณซื้อ · เมื่อราคาสีฟ้าแตะเส้น MA200 สีม่วง = ผ่านด่านเทรนด์ใหญ่</div>
+        </div>`;
+    }
+
+    function renderDashboard() {
+      // 1. Hero Total
+      document.getElementById('totalPortfolioValue').innerHTML = `฿${appData.portfolio.total_value_thb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span>THB</span>`;
+      document.getElementById('cashThbValue').innerText = `฿${appData.portfolio.cash_thb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('cryptoTotalValue').innerText = `฿${appData.portfolio.crypto_value_thb.toLocaleString('th-TH', { minimumFractionDigits: 2 })}`;
+      const rv = document.getElementById('profitReserveValue');
+      if (rv) rv.innerText = `฿${(appData.portfolio.profit_reserve_thb || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}`;
+      const pv = document.getElementById('principalValue');
+      if (pv) pv.innerText = `฿${(appData.portfolio.principal_thb || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}`;
+      const rpv = document.getElementById('realizedProfitValue');
+      if (rpv) rpv.innerText = `฿${(appData.portfolio.realized_profit_thb || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}`;
+      const iv = document.getElementById('investableValue');
+      if (iv) iv.innerText = `฿${(appData.portfolio.investable_thb || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}`;
+      try { renderGoldCard(); } catch (e) { console.error("gold card:", e); }
+
+      // 2. Holdings (ขยายตัวอัตโนมัติเมื่อมีเหรียญใหม่เข้ามา)
+      const hContainer = document.getElementById('holdingContainer');
+      document.getElementById('holdingCountBadge').innerText = `${appData.portfolio.holdings.length} เหรียญ`;
+
+      if (!appData.portfolio.holdings.length) {
+        hContainer.innerHTML = '<div class="footer-note">ยังไม่มีสินทรัพย์ในพอร์ต</div>';
+      } else {
+      hContainer.innerHTML = appData.portfolio.holdings.map(h => {
+        const icon = ICONS[h.asset] || "🪙";
+        const chg = (typeof h.change_24h_pct === "number") ? h.change_24h_pct : null;
+        const chgHtml = chg === null ? "" :
+          `<span style="color:${chg >= 0 ? '#0ECB81' : '#F6465D'}; margin-left:6px;">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>`;
+        const share = appData.portfolio.total_value_thb > 0
+          ? (h.value_thb / appData.portfolio.total_value_thb * 100) : 0;
+        return `
+          <div class="holding-card">
+            <div class="asset-left">
+              <div class="asset-icon-box">${icon}</div>
+              <div>
+                <div class="asset-title">${h.asset}</div>
+                <div class="asset-amount">${h.amount.toLocaleString('th-TH', { maximumFractionDigits: 6 })} ${h.asset}</div>
+                <div class="asset-amount">สัดส่วนพอร์ต ${share.toFixed(1)}% · วันนี้${chgHtml}</div>
+              </div>
+            </div>
+            <div class="asset-right">
+              <div class="asset-value">฿${h.value_thb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+              <div class="asset-unit-price">@ ฿${h.price_thb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      }
+
+      // 3. Top Markets
+      const mContainer = document.getElementById('marketContainer');
+      mContainer.innerHTML = appData.top_markets.map(m => {
+        const pFormatted = m.price_thb < 1 ? m.price_thb.toFixed(4) : m.price_thb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return `
+          <div class="market-card">
+            <div class="market-top">
+              <span class="market-sym">${m.icon} ${m.code}</span>
+              <span class="market-unit">THB</span>
+            </div>
+            <div class="market-price">฿${pFormatted}</div>
+          </div>
+        `;
+      }).join('');
+
+      try { renderGainers(); } catch (e) { console.error("gainers:", e); }
+      document.getElementById('updateTimeLabel').innerText = `อัปเดตราคาล่าสุดเมื่อ ${appData.updated_at} (ดึงข้อมูลตรงจาก Binance TH)`;
+      lucide.createIcons();
+    }
+
+    function fmtPx(v) {
+      v = Number(v || 0);
+      if (v === 0) return "0";
+      if (v < 0.01) return v.toFixed(6);
+      if (v < 1) return v.toFixed(4);
+      return v.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderGainers() {
+      const gc = document.getElementById('gainerContainer');
+      if (!gc) return;
+      const g = appData.top_gainers || [];
+      const badge = document.getElementById('gainerCountBadge');
+      if (badge) badge.innerText = `${g.length} รายการ`;
+      if (!g.length) { gc.innerHTML = '<div class="footer-note">กำลังโหลดข้อมูล...</div>'; return; }
+      gc.innerHTML = g.map((x, i) => {
+        const icon = ICONS[x.code] || "🪙";
+        const up = x.change_24h_pct >= 0;
+        const color = up ? "#0ECB81" : "#F6465D";
+        const pF = x.price_thb === 0 ? "-"
+          : (x.price_thb < 0.01 ? x.price_thb.toFixed(6)
+          : (x.price_thb < 1 ? x.price_thb.toFixed(4)
+          : x.price_thb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })));
+        return `
+          <div class="holding-card">
+            <div class="asset-left">
+              <div class="asset-icon-box">${i + 1}</div>
+              <div>
+                <div class="asset-title">${icon} ${x.code}</div>
+                <div class="asset-amount">ราคา ฿${pF}</div>
+                <div class="asset-amount">ช่วง 24 ชม. ฿${fmtPx(x.low_24h)} - ฿${fmtPx(x.high_24h)}</div>
+              </div>
+            </div>
+            <div class="asset-right">
+              <div class="asset-value" style="color:${color}">${up ? '+' : ''}${x.change_24h_pct.toFixed(2)}%</div>
+              <div class="asset-unit-price">24 ชม.</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // อัปเดต % เปลี่ยนแปลง/ราคาสูงสุด-ต่ำสุด 24 ชม. แบบเรียลไทม์ (เหรียญที่ถือ + 10 อันดับ)
+    async function refresh24h() {
+      const pairs = new Set();
+      (appData.portfolio.holdings || []).forEach(h => pairs.add(h.pair));
+      (appData.top_gainers || []).forEach(g => pairs.add(g.symbol));
+      if (!pairs.size) return;
+      await Promise.all([...pairs].map(async sym => {
+        try {
+          const r = await fetch(`https://api.binance.th/api/v1/ticker/24hr?symbol=${sym}`);
+          const j = await r.json();
+          if (!j || j.priceChangePercent === undefined) return;
+          const pct = parseFloat(j.priceChangePercent);
+          const last = parseFloat(j.lastPrice);
+          const hi = parseFloat(j.highPrice), lo = parseFloat(j.lowPrice);
+          (appData.portfolio.holdings || []).forEach(h => {
+            if (h.pair === sym) { h.change_24h_pct = pct; h.price_thb = last; h.high_24h = hi; h.low_24h = lo; h.value_thb = h.amount * last; }
+          });
+          (appData.top_gainers || []).forEach(g => {
+            if (g.symbol === sym) { g.change_24h_pct = pct; g.price_thb = last; g.high_24h = hi; g.low_24h = lo; }
+          });
+        } catch (e) { /* ข้าม */ }
+      }));
+      const cryptoTotal = (appData.portfolio.holdings || []).reduce((s, h) => s + h.value_thb, 0);
+      appData.portfolio.crypto_value_thb = cryptoTotal;
+      appData.portfolio.total_value_thb = appData.portfolio.cash_thb + cryptoTotal;
+      appData.top_gainers = (appData.top_gainers || []).slice().sort((a, b) => b.change_24h_pct - a.change_24h_pct);
+      renderDashboard();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try { renderDashboard(); } catch (e) { showErr(e.message); }
+      loadLivePortfolio();   // ดึงรายการเหรียญ/ยอดเงินจริงจากบัญชี
+      fetchLivePrices();     // ดึงราคาเรียลไทม์
+      // ราคาเรียลไทม์ทุก 5 วินาที
+      setInterval(fetchLivePrices, 5000);
+      // รายการเหรียญ/ยอดเงินจากบัญชีจริง ทุก 5 นาที (เหรียญใหม่ที่ซื้อจะโผล่เองอัตโนมัติ)
+      setInterval(loadLivePortfolio, 300000);
+      // % เปลี่ยนแปลง 24 ชม. เรียลไทม์ ทุก 30 วินาที
+      setTimeout(refresh24h, 1200);
+      setInterval(refresh24h, 30000);
+    });
+
+    // ลงทะเบียน Service Worker (ทำให้ติดตั้งเป็นแอปได้ + เปิดเร็วขึ้น)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW:', err));
+      });
+    }
+  </script>
+</body>
+</html>
