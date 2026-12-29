@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 06:52:34",
+  "updated_at": "2026-12-29 06:52:44",
   "portfolio": {
     "total_value_thb": 15554.9354243884,
     "cash_thb": 413.75458,
@@ -69,7 +69,7 @@
         "change_24h_pct": -0.147,
         "high_24h": 34.08,
         "low_24h": 33.99,
-        "volume_thb": 371886601.78
+        "volume_thb": 371888476.7
       },
       {
         "asset": "VELO",
@@ -125,7 +125,7 @@
     "symbol": "PAXGUSDT",
     "price_usd": 3595.75,
     "price_thb": 122327.42,
-    "change_24h_pct": 0.234,
+    "change_24h_pct": 0.244,
     "high_24h_usd": 3598.91,
     "low_24h_usd": 3565.0,
     "holding_amount": 8.74e-05,
@@ -135,7 +135,7 @@
     "capital_initial_thb": 2090.0,
     "compound": true,
     "base_principal_thb": 2090.0,
-    "compounded_profit_thb": -0.02,
+    "compounded_profit_thb": 0.0,
     "position": "CASH",
     "entry_price_usd": null,
     "ema10": 3610.99,
@@ -945,7 +945,7 @@
       "change_24h_pct": -0.147,
       "high_24h": 34.08,
       "low_24h": 33.99,
-      "volume_thb": 371886601.78
+      "volume_thb": 371888476.7
     },
     {
       "symbol": "XRPTHB",
