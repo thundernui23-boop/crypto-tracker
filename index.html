@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Binance TH Portfolio & Market Tracker</title>
+
+  <!-- PWA: ทำให้ติดตั้งเป็นแอปบนมือถือได้ (มีไอคอน เปิดเต็มจอ ใช้ได้เหมือนแอปจริง) -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0C1834">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Binance TH">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   
   <!-- Google Fonts: Mitr -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1046,6 +1056,13 @@
       setTimeout(refresh24h, 1200);
       setInterval(refresh24h, 30000);
     });
+
+    // ลงทะเบียน Service Worker (ทำให้ติดตั้งเป็นแอปได้ + เปิดเร็วขึ้น)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW:', err));
+      });
+    }
   </script>
 </body>
 </html>
