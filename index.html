@@ -843,7 +843,7 @@
           <div class="asset-amount">ราคา $${fmt(g.price_usd, 0)} · EMA10 ${fmt(g.ema10, 0)} · EMA30 ${fmt(g.ema30, 0)} · MA200 ${fmt(g.ma200, 0)}</div>
           <div class="asset-amount">สัญญาณ EMA10/EMA30: <b style="color:${emaUp ? '#0ECB81' : '#F6465D'}">${emaUp ? "ตัดขึ้นอยู่ ✓" : "ยังต่ำกว่า ✗"}</b></div>
           <div class="asset-amount">${canEnter ? "🟢 เงื่อนไขครบ — บอทจะเข้าซื้ออัตโนมัติ" : "⏳ เงื่อนไขเข้า: (1) ราคายืนเหนือ MA200 + (2) EMA10 ตัดขึ้น EMA30"}</div>
-          <div class="asset-amount">งบต่อรอบ ฿${fmt(g.sleeve_budget_thb, 0)} · โหมด ${g.live ? "เทรดจริง" : "ทดสอบ"} · ตรวจล่าสุด ${g.last_check || "-"}</div>
+          <div class="asset-amount">งบทอง${g.compound ? " (ทบต้น ข)" : ""} ฿${fmt(g.sleeve_budget_thb, 0)} · เงินต้นตั้งต้น ฿${fmt(g.base_principal_thb, 0)} · กำไรที่ทบเข้าไปแล้ว ${g.compounded_profit_thb >= 0 ? "+" : ""}฿${fmt(g.compounded_profit_thb, 0)} · โหมด ${g.live ? "เทรดจริง" : "ทดสอบ"} · ตรวจล่าสุด ${g.last_check || "-"}</div>
         </div>
         <div id="goldChart" style="margin-top:10px;"></div>`;
       c.innerHTML = html;
